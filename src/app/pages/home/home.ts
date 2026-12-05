@@ -7,8 +7,6 @@ import { ShopService } from '../../core/services/shop.service';
 import { Category } from '../../core/models/category.model';
 import { Repair } from '../../core/models/repair.model';
 import { Shop } from '../../core/models/shop.model';
-import { CategoryCardComponent } from '../../shared/components/category-card/category-card';
-import { RepairCardComponent } from '../../shared/components/repair-card/repair-card';
 import { ShopCardComponent } from '../../shared/components/shop-card/shop-card';
 
 @Component({
@@ -17,8 +15,6 @@ import { ShopCardComponent } from '../../shared/components/shop-card/shop-card';
   imports: [
     FormsModule,
     RouterLink,
-    CategoryCardComponent,
-    RepairCardComponent,
     ShopCardComponent
   ],
   templateUrl: './home.html',
