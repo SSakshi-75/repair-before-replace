@@ -1,0 +1,78 @@
+:host {
+  position: sticky;
+  top: 0;
+  z-index: 1030;
+  display: block;
+}
+
+.rbr-navbar {
+  background-color: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--rbr-border);
+  box-shadow: 0 2px 12px rgba(36, 75, 59, 0.06);
+  min-height: 100px;
+  padding: 0.6rem 0;
+  z-index: 1030;
+}
+
+.rbr-logo-img {
+  height: 70px;
+  width: auto;
+  max-width: auto;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.rbr-brand-text {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 700;
+  font-size: 1.08rem;
+  color: var(--rbr-primary);
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+
+.rbr-brand-sub {
+  font-size: 0.68rem;
+  font-weight: 500;
+  color: var(--rbr-muted);
+  margin-top: 3px;
+  white-space: nowrap;
+}
+
+.nav-link {
+  color: var(--rbr-text);
+  font-weight: 500;
+  font-size: 0.9rem;
+  padding: 0.48rem 0.72rem !important;
+  border-radius: 8px;
+  white-space: nowrap;
+  transition: color 0.15s ease, background-color 0.15s ease;
+}
+
+.nav-link:hover {
+  color: var(--rbr-primary);
+  background-color: var(--rbr-bg);
+}
+
+.nav-link.active {
+  color: var(--rbr-primary) !important;
+  background-color: #E7EFEA;
+  font-weight: 600;
+}
+
+@media (max-width: 576px) {
+  .rbr-logo-img {
+    height: 42px;
+  }
+
+  .rbr-brand-text {
+    font-size: 0.98rem;
+  }
+
+  .rbr-brand-sub {
+    display: none;
+  }
+}
+
+

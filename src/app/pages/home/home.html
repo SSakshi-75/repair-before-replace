@@ -1,0 +1,394 @@
+<!-- Section 2: Hero Section -->
+<section class="hero-section">
+  <div class="hero-overlay"></div>
+  <div class="container rbr-container hero-content">
+    <span class="badge rounded-pill px-3 py-2 mb-3 hero-badge">
+      <i class="bi bi-recycle me-1"></i> Sustainable Repair Platform
+    </span>
+    <h1 class="display-4 fw-bold text-white mb-3 hero-title">Don't Replace It. Repair It.</h1>
+    <p class="lead hero-subtitle mx-auto mb-4">
+      Discover smarter ways to repair your everyday products, save money and reduce waste.
+    </p>
+
+    <div class="hero-search-box mx-auto mb-3">
+      <i class="bi bi-search text-muted ms-3 d-none d-sm-inline"></i>
+      <input type="text"
+             [(ngModel)]="searchQuery"
+             (keyup.enter)="onSearch()"
+             placeholder="What needs fixing? (e.g. Mobile screen broken)"
+             aria-label="Search repair guides" />
+      <button type="button" class="btn btn-rbr-primary rounded-pill px-4" (click)="onSearch()">
+        Search
+      </button>
+    </div>
+
+    <div class="d-flex flex-wrap justify-content-center align-items-center gap-2 mb-4">
+      <span class="small text-light opacity-75">Popular searches:</span>
+      @for (example of searchExamples; track example) {
+      <button type="button" class="btn btn-sm example-chip" (click)="selectExample(example)">
+        {{ example }}
+      </button>
+      }
+    </div>
+
+    <div class="d-flex flex-wrap justify-content-center gap-3 mb-5">
+      <a routerLink="/repairs" class="btn btn-rbr-primary btn-lg px-4 shadow-sm">
+        Explore Repairs <i class="bi bi-arrow-right ms-1"></i>
+      </a>
+      <a routerLink="/cost-estimator" class="btn btn-outline-light btn-lg px-4">
+        <i class="bi bi-calculator me-1"></i> Cost Estimator
+      </a>
+    </div>
+
+    <div class="hero-highlights mx-auto">
+      <div class="highlight-item">
+        <i class="bi bi-tools"></i>
+        <span>Step-by-Step Guides</span>
+      </div>
+      <div class="highlight-item">
+        <i class="bi bi-shield-check"></i>
+        <span>Electrical Safety First</span>
+      </div>
+      <div class="highlight-item">
+        <i class="bi bi-currency-rupee"></i>
+        <span>Indicative Cost Estimates</span>
+      </div>
+      <div class="highlight-item">
+        <i class="bi bi-shop"></i>
+        <span>Local Repair Discovery</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Section 3: Explore Categories -->
+<section class="rbr-section rbr-categories-section rbr-reveal">
+  <div class="container rbr-container">
+    <div class="mb-4">
+      <span class="rbr-eyebrow">Categories</span>
+      <h2 class="h3 mb-1">Explore Categories</h2>
+      <p class="text-muted mb-0">Find repair guides organized by everyday product type.</p>
+    </div>
+
+    <div class="row g-4">
+      <div class="col-sm-6 col-lg-3">
+        <a routerLink="/repairs" [queryParams]="{ category: 'Mobile Phones' }" class="cat-card">
+          <div class="cat-img-wrap">
+            <img src="/images/cat1.jpg" alt="Mobile & Tablets" class="cat-img" />
+          </div>
+          <div class="cat-body">
+            <h3 class="cat-title">Mobile &amp; Tablets</h3>
+          </div>
+        </a>
+      </div>
+
+      <div class="col-sm-6 col-lg-3">
+        <a routerLink="/repairs" [queryParams]="{ category: 'Laptops' }" class="cat-card">
+          <div class="cat-img-wrap">
+            <img src="/images/cat2.jpg" alt="Laptops & PCs" class="cat-img" />
+          </div>
+          <div class="cat-body">
+            <h3 class="cat-title">Laptops &amp; PCs</h3>
+          </div>
+        </a>
+      </div>
+
+      <div class="col-sm-6 col-lg-3">
+        <a routerLink="/repairs" [queryParams]="{ category: 'Home Appliances' }" class="cat-card">
+          <div class="cat-img-wrap">
+            <img src="/images/cat3.jpg" alt="Home Appliances" class="cat-img" />
+          </div>
+          <div class="cat-body">
+            <h3 class="cat-title">Home Appliances</h3>
+          </div>
+        </a>
+      </div>
+
+      <div class="col-sm-6 col-lg-3">
+        <a routerLink="/repairs" [queryParams]="{ category: 'Furniture' }" class="cat-card">
+          <div class="cat-img-wrap">
+            <img src="/images/cat4.jpg" alt="Furniture & Home" class="cat-img" />
+          </div>
+          <div class="cat-body">
+            <h3 class="cat-title">Furniture &amp; Home</h3>
+          </div>
+        </a>
+      </div>
+    </div>
+
+    <!-- Neeche centered button -->
+    <div class="text-center mt-4">
+      <a routerLink="/repairs" class="btn btn-rbr-outline btn-sm">
+        View All Repairs <i class="bi bi-arrow-right ms-1"></i>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Section 4: Popular Repair Guides -->
+<section class="rbr-section rbr-section-alt rbr-reveal">
+  <div class="container rbr-container">
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end mb-4 gap-3">
+      <div>
+        <span class="rbr-eyebrow">Featured Guides</span>
+        <h2 class="h2 fw-bold text-uppercase mb-0">
+          Popular Guides<br />
+          <span style="color: var(--rbr-primary);">For A Greener Planet</span>
+        </h2>
+      </div>
+      <a routerLink="/repairs" class="guide-header-link">
+        <span>READ MORE</span>
+        <span class="guide-circle-arrow"><i class="bi bi-arrow-right"></i></span>
+      </a>
+    </div>
+
+    <div class="guide-accordion">
+      @for (repair of popularRepairs; track repair.id; let i = $index) {
+        <div
+          class="guide-panel"
+          [class.active]="activeGuideIndex === i"
+          (mouseenter)="setActiveGuide(i)"
+          (focusin)="setActiveGuide(i)"
+          (click)="setActiveGuide(i)"
+          tabindex="0"
+        >
+          <div class="guide-panel-info">
+            <div>
+              <h3 class="guide-panel-title">{{ repair.title }}</h3>
+              <p class="guide-panel-desc">{{ repair.description }}</p>
+            </div>
+
+            <a
+              [routerLink]="['/repairs', repair.id]"
+              class="guide-read-more"
+              (click)="$event.stopPropagation()"
+            >
+              <span>Read More</span>
+              <span class="guide-circle-arrow"><i class="bi bi-arrow-right"></i></span>
+            </a>
+          </div>
+
+          <div class="guide-panel-media">
+            <img [src]="repair.image" [alt]="repair.title" loading="lazy" />
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- Section 5: Why Repair? (Fanned Showcase) -->
+<section class="rbr-section why-showcase-section" #whySection>
+  <div class="container rbr-container text-center position-relative">
+    <div class="why-header mb-4" [class.is-fanned]="isWhyFanned">
+      <p class="why-sub mb-1">Why Repair Before Replacing?</p>
+      <h2 class="why-big-title mb-0">SMARTER <span>REPAIR</span></h2>
+    </div>
+
+    <!-- Floating Decorative Pills -->
+    <span class="why-float-pill pill-left d-none d-lg-inline-flex" [class.is-fanned]="isWhyFanned">
+      <i class="bi bi-piggy-bank me-1"></i> Save Money
+    </span>
+    <span class="why-float-pill pill-right d-none d-lg-inline-flex" [class.is-fanned]="isWhyFanned">
+      <i class="bi bi-recycle me-1"></i> Zero Waste
+    </span>
+
+    <!-- Fanned Tilted Cards -->
+    <div class="why-fan-wrap my-4" [class.is-fanned]="isWhyFanned" (mouseenter)="isWhyFanned = true">
+      <div class="why-fan-card card-1">
+        <div class="why-card-inner bg-tone-1">
+          <i class="bi bi-piggy-bank why-card-icon"></i>
+          <h5>Save Money</h5>
+          <p>Fixing a worn battery or part costs a fraction of buying new.</p>
+        </div>
+      </div>
+
+      <div class="why-fan-card card-2">
+        <div class="why-card-inner bg-tone-2">
+          <i class="bi bi-trash3 why-card-icon"></i>
+          <h5>Reduce Waste</h5>
+          <p>Keep electronics and appliances out of landfills longer.</p>
+        </div>
+      </div>
+
+      <div class="why-fan-card card-3">
+        <div class="why-card-inner why-card-photo">
+          <img src="/images/hero-repair.jpg" alt="Repair workbench" loading="lazy" />
+          <div class="why-photo-caption">
+            <span class="badge rounded-pill bg-light text-dark mb-1">Second Life</span>
+            <h5 class="text-white mb-0">Repair Today</h5>
+          </div>
+        </div>
+      </div>
+
+      <div class="why-fan-card card-4">
+        <div class="why-card-inner bg-tone-3">
+          <i class="bi bi-hourglass-split why-card-icon"></i>
+          <h5>Extend Life</h5>
+          <p>Routine maintenance adds years of reliable everyday use.</p>
+        </div>
+      </div>
+
+      <div class="why-fan-card card-5">
+        <div class="why-card-inner bg-tone-4">
+          <i class="bi bi-shop why-card-icon"></i>
+          <h5>Local Shops</h5>
+          <p>Support skilled repair technicians in your community.</p>
+        </div>
+      </div>
+    </div>
+
+    <p class="small text-muted mx-auto mb-3" style="max-width: 480px;">
+      Small repairs make a big difference for your wallet, your home, and the planet.
+    </p>
+    <a routerLink="/repairs" class="btn btn-dark rounded-pill px-4 py-2 fw-semibold">
+      Explore All <i class="bi bi-arrow-right ms-1"></i>
+    </a>
+  </div>
+</section>
+
+<!-- Section 6: How It Works -->
+<section class="rbr-section rbr-section-alt rbr-reveal">
+  <div class="container rbr-container">
+    <div class="text-center mb-5">
+      <span class="rbr-eyebrow">Simple Process</span>
+      <h2 class="h3 mb-2">How It Works</h2>
+      <p class="text-muted mb-0">Three simple steps to give your things a second life.</p>
+    </div>
+
+    <div class="row g-4">
+      <div class="col-md-4">
+        <div class="rbr-card p-4 h-100">
+          <div class="step-num mb-2">01</div>
+          <h5 class="h6 fw-bold">Find Your Problem</h5>
+          <p class="small text-muted mb-0">Search by product or symptom to identify what might be wrong.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="rbr-card p-4 h-100">
+          <div class="step-num mb-2">02</div>
+          <h5 class="h6 fw-bold">Explore Repair Solutions</h5>
+          <p class="small text-muted mb-0">Review tools, safety warnings, difficulty levels, and cost estimates.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="rbr-card p-4 h-100">
+          <div class="step-num mb-2">03</div>
+          <h5 class="h6 fw-bold">Repair or Find Professional Help</h5>
+          <p class="small text-muted mb-0">Follow safe DIY steps or connect with a local repair specialist.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Section 7: Find Local Repair Shops -->
+<section class="rbr-section rbr-reveal">
+  <div class="container rbr-container">
+    <div class="text-center mb-4">
+      <span class="rbr-eyebrow">Service Directory</span>
+      <h2 class="h3 mb-2">Find Local Repair Shops</h2>
+      <p class="text-muted mb-0">Search sample repair service providers by city or product category.</p>
+    </div>
+
+    <div class="rbr-card p-3 p-md-4 mb-4">
+      <div class="row g-3 align-items-end">
+        <div class="col-md-5">
+          <label for="homeShopCity" class="form-label small fw-semibold">City</label>
+          <input id="homeShopCity"
+                 type="text"
+                 class="form-control"
+                 [(ngModel)]="shopCity"
+                 placeholder="e.g. Delhi, Mumbai, Bengaluru" />
+        </div>
+        <div class="col-md-5">
+          <label for="homeShopCat" class="form-label small fw-semibold">Repair Category</label>
+          <select id="homeShopCat" class="form-select" [(ngModel)]="shopCategory">
+            <option value="">All Categories</option>
+            @for (cat of categories; track cat.id) {
+            <option [value]="cat.name">{{ cat.name }}</option>
+            }
+          </select>
+        </div>
+        <div class="col-md-2 d-grid">
+          <button type="button" class="btn btn-rbr-primary" (click)="onFindShops()">
+            Find Shops
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="row g-4">
+      @for (shop of featuredShops; track shop.id) {
+      <div class="col-md-4">
+        <app-shop-card [shop]="shop"></app-shop-card>
+      </div>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- Section 8: Recycling Awareness -->
+<section class="rbr-section rbr-section-alt rbr-reveal">
+  <div class="container rbr-container">
+    <div class="row align-items-center g-4">
+      <div class="col-lg-5">
+        <span class="rbr-eyebrow">Responsible Disposal</span>
+        <h2 class="h3 mb-3">When Repair Isn't Possible, Recycle Responsibly</h2>
+        <p class="text-muted mb-4">
+          E-waste and batteries contain toxic materials and valuable metals. Never throw them into household bins.
+        </p>
+        <a routerLink="/recycling" class="btn btn-rbr-primary">
+          Read Recycling Guide <i class="bi bi-arrow-right ms-1"></i>
+        </a>
+      </div>
+      <div class="col-lg-7">
+        <div class="row g-3">
+          <div class="col-sm-6">
+            <div class="rbr-card p-3 h-100">
+              <i class="bi bi-motherboard fs-4 mb-2 d-block" style="color: var(--rbr-primary);"></i>
+              <h6 class="fw-bold mb-1">Electronic Waste</h6>
+              <p class="small text-muted mb-0">Wipe personal data and use authorized e-waste collection centers.</p>
+            </div>
+          </div>
+          <div class="col-sm-6">
+            <div class="rbr-card p-3 h-100">
+              <i class="bi bi-battery-charging fs-4 mb-2 d-block" style="color: var(--rbr-primary);"></i>
+              <h6 class="fw-bold mb-1">Battery Disposal</h6>
+              <p class="small text-muted mb-0">Tape terminals and drop off lithium or lead batteries safely.</p>
+            </div>
+          </div>
+          <div class="col-sm-6">
+            <div class="rbr-card p-3 h-100">
+              <i class="bi bi-recycle fs-4 mb-2 d-block" style="color: var(--rbr-primary);"></i>
+              <h6 class="fw-bold mb-1">Plastic Recycling</h6>
+              <p class="small text-muted mb-0">Sort clean rigid plastics by resin code for local recycling.</p>
+            </div>
+          </div>
+          <div class="col-sm-6">
+            <div class="rbr-card p-3 h-100">
+              <i class="bi bi-box-seam fs-4 mb-2 d-block" style="color: var(--rbr-primary);"></i>
+              <h6 class="fw-bold mb-1">Responsible Disposal</h6>
+              <p class="small text-muted mb-0">Donate working spare parts or appliances to community reuse programs.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Section 9: Call To Action -->
+<section class="rbr-section rbr-reveal">
+  <div class="container rbr-container">
+    <div class="p-4 p-md-5 rounded-4 text-center text-white cta-banner">
+      <h2 class="h2 text-white mb-3">Before You Replace, Explore Your Repair Options.</h2>
+      <p class="mb-4 opacity-75">
+        Check guides, estimate costs, or find a trusted local technician today.
+      </p>
+      <a routerLink="/repairs" class="btn btn-light btn-lg fw-semibold px-4" style="color: var(--rbr-primary);">
+        Start Exploring <i class="bi bi-arrow-right ms-1"></i>
+      </a>
+    </div>
+  </div>
+</section>

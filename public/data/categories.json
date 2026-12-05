@@ -1,0 +1,82 @@
+[
+  {
+    "id": 1,
+    "name": "Mobile Phones",
+    "slug": "mobile-phones",
+    "image": "/images/hero-repair.jpg",
+    "icon": "bi-phone",
+    "description": "Screen replacements, battery swaps, charging port cleaning, and speaker fixes."
+  },
+  {
+    "id": 2,
+    "name": "Laptops",
+    "slug": "laptops",
+    "image": "/images/hero-repair.jpg",
+    "icon": "bi-laptop",
+    "description": "Battery replacement, keyboard cleaning, RAM/SSD upgrades, and cooling fan maintenance."
+  },
+  {
+    "id": 3,
+    "name": "Home Appliances",
+    "slug": "home-appliances",
+    "image": "/images/hero-repair.jpg",
+    "icon": "bi-house-gear",
+    "description": "Washing machine drain checks, refrigerator seal care, and ceiling fan troubleshooting."
+  },
+  {
+    "id": 4,
+    "name": "Electronics",
+    "slug": "electronics",
+    "image": "/images/hero-repair.jpg",
+    "icon": "bi-cpu",
+    "description": "Televisions, audio speakers, routers, and everyday consumer electronics."
+  },
+  {
+    "id": 5,
+    "name": "Furniture",
+    "slug": "furniture",
+    "image": "/images/hero-repair.jpg",
+    "icon": "bi-lamp",
+    "description": "Wobbly chair joints, loose cabinet hinges, surface scratches, and drawer runners."
+  },
+  {
+    "id": 6,
+    "name": "Kitchen Appliances",
+    "slug": "kitchen-appliances",
+    "image": "/images/hero-repair.jpg",
+    "icon": "bi-cup-hot",
+    "description": "Mixer grinder blades, electric kettle descaling, toaster cleaning, and gasket swaps."
+  },
+  {
+    "id": 7,
+    "name": "Televisions",
+    "slug": "televisions",
+    "image": "/images/hero-repair.jpg",
+    "icon": "bi-tv",
+    "description": "Remote diagnostics, HDMI port checks, and professional backlight/power board guidance."
+  },
+  {
+    "id": 8,
+    "name": "Washing Machines",
+    "slug": "washing-machines",
+    "image": "/images/hero-repair.jpg",
+    "icon": "bi-droplet-half",
+    "description": "Lint filter cleaning, inlet hose checks, leveling feet adjustment, and drain maintenance."
+  },
+  {
+    "id": 9,
+    "name": "Refrigerators",
+    "slug": "refrigerators",
+    "image": "/images/hero-repair.jpg",
+    "icon": "bi-snow",
+    "description": "Door gasket cleaning, condenser coil dusting, and thermostat troubleshooting."
+  },
+  {
+    "id": 10,
+    "name": "Fans",
+    "slug": "fans",
+    "image": "/images/hero-repair.jpg",
+    "icon": "bi-fan",
+    "description": "Blade balancing, dust removal, and knowing when to call an electrician for capacitor swaps."
+  }
+]

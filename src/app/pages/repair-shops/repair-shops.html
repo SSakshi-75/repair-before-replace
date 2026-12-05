@@ -1,0 +1,94 @@
+<section class="rbr-page-header">
+  <div class="container rbr-container">
+    <h1 class="h2 mb-2">Find Repair Shops</h1>
+    <p class="mb-0 opacity-75">
+      Discover repair service providers by city, shop name, or supported product category.
+    </p>
+  </div>
+</section>
+
+<section class="rbr-section">
+  <div class="container rbr-container">
+    <app-breadcrumb [items]="[{ label: 'Repair Shops' }]"></app-breadcrumb>
+
+    <div class="alert alert-info border-0 small mb-4" role="note">
+      <i class="bi bi-info-circle me-2"></i>
+      <strong>Demo Directory Notice:</strong> These listings use sample JSON data for demonstration purposes and do not represent verified real-world businesses.
+    </div>
+
+    <div class="rbr-card p-3 p-md-4 mb-4">
+      <div class="row g-3 align-items-end">
+        <div class="col-md-4">
+          <label for="shopNameInput" class="form-label small fw-semibold">Search Shop Name</label>
+          <input
+            id="shopNameInput"
+            type="text"
+            class="form-control"
+            [(ngModel)]="nameQuery"
+            (ngModelChange)="applyFilters()"
+            placeholder="e.g. GreenTech, Workshop..."
+          />
+        </div>
+
+        <div class="col-md-4">
+          <label for="shopCityInput" class="form-label small fw-semibold">City</label>
+          <input
+            id="shopCityInput"
+            type="text"
+            class="form-control"
+            list="cityOptions"
+            [(ngModel)]="cityFilter"
+            (ngModelChange)="applyFilters()"
+            placeholder="e.g. Delhi, Mumbai, Bengaluru"
+          />
+          <datalist id="cityOptions">
+            @for (city of cities; track city) {
+              <option [value]="city"></option>
+            }
+          </datalist>
+        </div>
+
+        <div class="col-md-4">
+          <label for="shopCategorySelect" class="form-label small fw-semibold">Category</label>
+          <select
+            id="shopCategorySelect"
+            class="form-select"
+            [(ngModel)]="categoryFilter"
+            (ngModelChange)="applyFilters()"
+          >
+            <option value="">All Categories</option>
+            @for (cat of categories; track cat.id) {
+              <option [value]="cat.name">{{ cat.name }}</option>
+            }
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <div class="d-flex justify-content-between align-items-center mb-3 small text-muted">
+      <span>Showing {{ filteredShops.length }} repair shops</span>
+      @if (cityFilter || nameQuery || categoryFilter) {
+        <button type="button" class="btn btn-link btn-sm p-0 text-decoration-none" (click)="resetFilters()">
+          Clear filters
+        </button>
+      }
+    </div>
+
+    @if (filteredShops.length > 0) {
+      <div class="row g-4">
+        @for (shop of filteredShops; track shop.id) {
+          <div class="col-md-6 col-lg-4">
+            <app-shop-card [shop]="shop"></app-shop-card>
+          </div>
+        }
+      </div>
+    } @else {
+      <div class="rbr-card p-5 text-center">
+        <i class="bi bi-shop fs-1 text-muted mb-3 d-block"></i>
+        <h5>No repair shops matched your search</h5>
+        <p class="text-muted small mb-3">Try searching another city or clearing your category filter.</p>
+        <button type="button" class="btn btn-rbr-primary" (click)="resetFilters()">Reset Filters</button>
+      </div>
+    }
+  </div>
+</section>

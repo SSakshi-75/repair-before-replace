@@ -1,0 +1,87 @@
+<section class="rbr-section">
+  <div class="container rbr-container">
+    @if (shop) {
+      <app-breadcrumb
+        [items]="[
+          { label: 'Repair Shops', link: '/repair-shops' },
+          { label: shop.name }
+        ]"
+      ></app-breadcrumb>
+
+      <div class="rbr-card overflow-hidden">
+        <div class="row g-0">
+          <div class="col-lg-5">
+            <img
+              [src]="shop.image"
+              [alt]="shop.name"
+              class="w-100 h-100"
+              style="min-height: 280px; object-fit: cover;"
+            />
+          </div>
+          <div class="col-lg-7 p-4 p-lg-5">
+            <div class="d-flex flex-wrap gap-2 mb-2">
+              <span class="badge rounded-pill text-bg-light border text-dark">
+                <i class="bi bi-geo-alt me-1"></i>{{ shop.city }}
+              </span>
+              @if (shop.isDemo) {
+                <span class="badge rounded-pill text-bg-secondary">Sample Directory Entry</span>
+              }
+            </div>
+
+            <h1 class="h2 mb-3">{{ shop.name }}</h1>
+            <p class="text-muted mb-4">{{ shop.description }}</p>
+
+            <div class="mb-4">
+              <h5 class="h6 fw-bold mb-2">Supported Product Categories</h5>
+              <div class="d-flex flex-wrap gap-2">
+                @for (cat of shop.categories; track cat) {
+                  <span class="badge rounded-pill border text-dark bg-light px-3 py-2">{{ cat }}</span>
+                }
+              </div>
+            </div>
+
+            @if (shop.services && shop.services.length > 0) {
+              <div class="mb-4">
+                <h5 class="h6 fw-bold mb-2">Services Offered</h5>
+                <ul class="list-unstyled row g-2 mb-0 small">
+                  @for (service of shop.services; track service) {
+                    <li class="col-sm-6">
+                      <i class="bi bi-check-circle-fill me-2" style="color: var(--rbr-primary);"></i>
+                      {{ service }}
+                    </li>
+                  }
+                </ul>
+              </div>
+            }
+
+            <div class="border-top pt-3 mb-4 small">
+              <div class="mb-2"><strong>Address:</strong> {{ shop.address }}, {{ shop.city }}</div>
+              <div><strong>Phone:</strong> {{ shop.phone }}</div>
+            </div>
+
+            <div class="d-flex flex-wrap gap-2">
+              <a [href]="'tel:' + shop.phone" class="btn btn-rbr-primary">
+                <i class="bi bi-telephone me-1"></i> Call Shop
+              </a>
+              <a
+                [href]="getMapUrl(shop)"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-rbr-outline"
+              >
+                <i class="bi bi-map me-1"></i> View on Map
+              </a>
+              <a routerLink="/repair-shops" class="btn btn-light border">Back to Shops</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    } @else if (notFound) {
+      <div class="rbr-card p-5 text-center">
+        <h2 class="h4 mb-2">Repair Shop Not Found</h2>
+        <p class="text-muted small mb-3">The requested repair shop could not be found.</p>
+        <a routerLink="/repair-shops" class="btn btn-rbr-primary">Back to Repair Shops</a>
+      </div>
+    }
+  </div>
+</section>

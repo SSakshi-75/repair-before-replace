@@ -1,0 +1,29 @@
+<div class="input-group">
+  <span class="input-group-text bg-white border-end-0">
+    <i class="bi bi-search text-muted"></i>
+  </span>
+  <input
+    type="text"
+    class="form-control border-start-0"
+    [placeholder]="placeholder"
+    [(ngModel)]="value"
+    (ngModelChange)="onInput($event)"
+    (keyup.enter)="onSubmit()"
+    [attr.aria-label]="placeholder"
+  />
+  @if (value) {
+    <button
+      type="button"
+      class="btn btn-outline-secondary"
+      (click)="clear()"
+      aria-label="Clear search"
+    >
+      <i class="bi bi-x-lg"></i>
+    </button>
+  }
+  @if (showButton) {
+    <button type="button" class="btn btn-rbr-primary" (click)="onSubmit()">
+      Search
+    </button>
+  }
+</div>

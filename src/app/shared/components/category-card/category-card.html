@@ -1,0 +1,18 @@
+<div class="rbr-card p-4 h-100 d-flex flex-column">
+  <div
+    class="d-inline-flex align-items-center justify-content-center rounded-3 mb-3"
+    style="width: 48px; height: 48px; background-color: #E7EFEA; color: var(--rbr-primary);"
+  >
+    <i [class]="'bi ' + category.icon + ' fs-4'"></i>
+  </div>
+  <h5 class="h6 fw-bold mb-2">{{ category.name }}</h5>
+  <p class="small text-muted flex-grow-1 mb-3">{{ category.description }}</p>
+  <a
+    routerLink="/repairs"
+    [queryParams]="{ category: category.name }"
+    class="text-decoration-none fw-semibold small"
+    style="color: var(--rbr-primary);"
+  >
+    Explore <i class="bi bi-arrow-right ms-1"></i>
+  </a>
+</div>

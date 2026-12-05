@@ -1,0 +1,62 @@
+[
+  {
+    "id": 1,
+    "name": "GreenTech Mobile & Laptop Care (Sample)",
+    "image": "/images/hero-repair.jpg",
+    "city": "Delhi",
+    "address": "14 Nehru Place Market, New Delhi 110019",
+    "phone": "+91 98100 11223",
+    "categories": ["Mobile Phones", "Laptops", "Electronics"],
+    "description": "Sample directory listing for smartphone screen replacement, laptop battery swaps, and motherboard diagnostics.",
+    "services": ["Screen Replacement", "Battery Swap", "Charging Port Repair", "SSD & RAM Upgrades"],
+    "isDemo": true
+  },
+  {
+    "id": 2,
+    "name": "Metro Home Appliance Workshop (Sample)",
+    "image": "/images/hero-repair.jpg",
+    "city": "Mumbai",
+    "address": "Shop 8, Andheri West Link Road, Mumbai 400053",
+    "phone": "+91 98200 44556",
+    "categories": ["Home Appliances", "Washing Machines", "Refrigerators", "Kitchen Appliances"],
+    "description": "Sample directory listing specializing in washing machine pumps, refrigerator thermostats, and mixer repairs.",
+    "services": ["Washing Machine Service", "Fridge Cooling & Gasket", "Mixer & Kettle Repair", "Home Visit Inspection"],
+    "isDemo": true
+  },
+  {
+    "id": 3,
+    "name": "CraftWood Furniture Restoration (Sample)",
+    "image": "/images/hero-repair.jpg",
+    "city": "Bengaluru",
+    "address": "42 Indiranagar 100 Feet Road, Bengaluru 560038",
+    "phone": "+91 98450 77889",
+    "categories": ["Furniture"],
+    "description": "Sample directory listing for wooden chair joinery, cabinet hinge alignment, and surface refinishing.",
+    "services": ["Wood Joint Repair", "Polishing & Refinishing", "Hinge & Drawer Channel Fix", "Upholstery Patching"],
+    "isDemo": true
+  },
+  {
+    "id": 4,
+    "name": "City Circuit TV & Audio Clinic (Sample)",
+    "image": "/images/hero-repair.jpg",
+    "city": "Pune",
+    "address": "21 FC Road, Shivajinagar, Pune 411004",
+    "phone": "+91 97650 33445",
+    "categories": ["Televisions", "Electronics", "Fans"],
+    "description": "Sample directory listing for LED TV backlight service, audio amplifier repair, and ceiling fan motor rewinding.",
+    "services": ["LED/LCD TV Backlight", "HDMI Port Micro-soldering", "Speaker & Amp Repair", "Fan Capacitor & Winding"],
+    "isDemo": true
+  },
+  {
+    "id": 5,
+    "name": "EcoFix Multi-Appliance Center (Sample)",
+    "image": "/images/hero-repair.jpg",
+    "city": "Jaipur",
+    "address": "9 MI Road, Panch Batti, Jaipur 302001",
+    "phone": "+91 98290 55667",
+    "categories": ["Mobile Phones", "Laptops", "Kitchen Appliances", "Home Appliances"],
+    "description": "Sample directory listing offering affordable component-level repairs to extend everyday device lifespans.",
+    "services": ["Smartphone Glass & Battery", "Laptop Hinge & Cooling", "Kitchen Appliance Tuning", "Diagnostics"],
+    "isDemo": true
+  }
+]

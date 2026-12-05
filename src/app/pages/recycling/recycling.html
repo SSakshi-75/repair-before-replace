@@ -1,0 +1,51 @@
+<section class="rbr-page-header">
+  <div class="container rbr-container">
+    <h1 class="h2 mb-2">Recycling &amp; Responsible Disposal Guide</h1>
+    <p class="mb-0 opacity-75">
+      When a product cannot be repaired, dispose of it safely to protect people and the environment.
+    </p>
+  </div>
+</section>
+
+<section class="rbr-section">
+  <div class="container rbr-container">
+    <app-breadcrumb [items]="[{ label: 'Recycling Guide' }]"></app-breadcrumb>
+
+    <div class="row g-4 mb-5">
+      @for (cat of categories; track cat.title) {
+        <div class="col-md-6 col-lg-4">
+          <div class="rbr-card p-4 h-100 d-flex flex-column">
+            <div class="d-flex align-items-center gap-3 mb-3">
+              <div
+                class="d-inline-flex align-items-center justify-content-center rounded-3"
+                style="width: 46px; height: 46px; background-color: #E7EFEA; color: var(--rbr-primary);"
+              >
+                <i [class]="'bi ' + cat.icon + ' fs-4'"></i>
+              </div>
+              <h2 class="h5 mb-0">{{ cat.title }}</h2>
+            </div>
+            <p class="small text-muted mb-3">{{ cat.summary }}</p>
+            <ul class="small ps-3 mb-0 flex-grow-1">
+              @for (step of cat.steps; track $index) {
+                <li class="mb-2">{{ step }}</li>
+              }
+            </ul>
+          </div>
+        </div>
+      }
+    </div>
+
+    <div class="rbr-card p-4 p-md-5 d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
+      <div>
+        <h3 class="h4 mb-1">Not sure if your item can still be saved?</h3>
+        <p class="text-muted mb-0 small">
+          Check our repair guides or get an approximate repair cost before recycling.
+        </p>
+      </div>
+      <div class="d-flex flex-wrap gap-2">
+        <a routerLink="/repairs" class="btn btn-rbr-primary">Explore Repair Guides</a>
+        <a routerLink="/cost-estimator" class="btn btn-rbr-outline">Cost Estimator</a>
+      </div>
+    </div>
+  </div>
+</section>

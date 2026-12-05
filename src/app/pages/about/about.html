@@ -1,0 +1,81 @@
+<section class="rbr-page-header">
+  <div class="container rbr-container">
+    <h1 class="h2 mb-2">About Repair Before Replace</h1>
+    <p class="mb-0 opacity-75">
+      We believe that repairing products is an important step towards responsible consumption and a more sustainable future.
+    </p>
+  </div>
+</section>
+
+<section class="rbr-section">
+  <div class="container rbr-container">
+    <app-breadcrumb [items]="[{ label: 'About Us' }]"></app-breadcrumb>
+
+    <div class="row g-4 mb-5">
+      <div class="col-lg-6">
+        <div class="rbr-card p-4 h-100">
+          <h2 class="h4 mb-3">About the Platform</h2>
+          <p class="text-muted">
+            Repair Before Replace is a sustainability-focused public website designed to help everyday users understand common product problems, explore safe repair guides, estimate repair costs, and discover local repair services.
+          </p>
+          <p class="text-muted mb-0">
+            Instead of discarding damaged electronics, appliances, or furniture immediately, we empower users with practical information to make informed repair-first decisions.
+          </p>
+        </div>
+      </div>
+
+      <div class="col-lg-6">
+        <div class="rbr-card p-4 h-100">
+          <h2 class="h4 mb-3">Our Mission &amp; Vision</h2>
+          <p class="text-muted">
+            <strong>Our Mission:</strong> Encourage repairing instead of replacing by making repair knowledge, safety awareness, and cost estimates accessible to everyone.
+          </p>
+          <p class="text-muted mb-0">
+            <strong>Our Vision:</strong> A digital platform where people easily find reliable repair options and give their everyday products a second life—reducing e-waste and supporting local repair communities.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="row g-4 mb-5">
+      <div class="col-md-4">
+        <div class="rbr-card p-4 h-100">
+          <i class="bi bi-shield-check fs-3 mb-2 d-block" style="color: var(--rbr-primary);"></i>
+          <h3 class="h5">Why Repair Matters</h3>
+          <p class="small text-muted mb-0">
+            Manufacturing new devices consumes raw materials and energy. Extending product life by even a few years dramatically lowers environmental impact.
+          </p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="rbr-card p-4 h-100">
+          <i class="bi bi-compass fs-3 mb-2 d-block" style="color: var(--rbr-primary);"></i>
+          <h3 class="h5">Our Approach</h3>
+          <p class="small text-muted mb-0">
+            Clear difficulty ratings, tool lists, and strict electrical safety reminders—so beginners know what is safe to fix and when to call a professional.
+          </p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="rbr-card p-4 h-100">
+          <i class="bi bi-tree fs-3 mb-2 d-block" style="color: var(--rbr-primary);"></i>
+          <h3 class="h5">Sustainability Commitment</h3>
+          <p class="small text-muted mb-0">
+            When a product truly reaches end-of-life, our Recycling Guide helps users dispose of batteries and e-waste responsibly.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="p-4 p-md-5 rounded-4 text-center text-white" style="background-color: var(--rbr-primary);">
+      <h2 class="h3 text-white mb-2">Repair Today. Waste Less Tomorrow.</h2>
+      <p class="opacity-75 mb-4">Start exploring repair guides or estimate your repair cost now.</p>
+      <div class="d-flex flex-wrap justify-content-center gap-2">
+        <a routerLink="/repairs" class="btn btn-light fw-semibold" style="color: var(--rbr-primary);">
+          Explore Repairs
+        </a>
+        <a routerLink="/contact" class="btn btn-outline-light">Contact Us</a>
+      </div>
+    </div>
+  </div>
+</section>

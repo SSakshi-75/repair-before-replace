@@ -1,0 +1,112 @@
+<section class="rbr-page-header">
+  <div class="container rbr-container">
+    <h1 class="h2 mb-2">Explore Repair Guides</h1>
+    <p class="mb-0 opacity-75">
+      Search step-by-step repair instructions, required tools, and estimated costs.
+    </p>
+  </div>
+</section>
+
+<section class="rbr-section">
+  <div class="container rbr-container">
+    <app-breadcrumb [items]="[{ label: 'Explore Repairs' }]"></app-breadcrumb>
+
+    <!-- Search & Filters -->
+    <div class="rbr-card p-3 p-md-4 mb-4">
+      <div class="row g-3 align-items-end">
+        <div class="col-lg-5">
+          <label class="form-label small fw-semibold">Search Repairs</label>
+          <app-search-bar
+            [value]="searchQuery"
+            (valueChange)="searchQuery = $event; applyFilters()"
+            (search)="applyFilters()"
+            [showButton]="false"
+            placeholder="e.g. Laptop battery, Mobile screen..."
+          ></app-search-bar>
+        </div>
+
+        <div class="col-sm-6 col-lg-3">
+          <label for="catFilter" class="form-label small fw-semibold">Category</label>
+          <select
+            id="catFilter"
+            class="form-select"
+            [(ngModel)]="selectedCategory"
+            (ngModelChange)="applyFilters()"
+          >
+            <option value="">All Categories</option>
+            @for (cat of categories; track cat.id) {
+              <option [value]="cat.name">{{ cat.name }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="col-sm-6 col-lg-2">
+          <label for="diffFilter" class="form-label small fw-semibold">Difficulty</label>
+          <select
+            id="diffFilter"
+            class="form-select"
+            [(ngModel)]="selectedDifficulty"
+            (ngModelChange)="applyFilters()"
+          >
+            <option value="">All Levels</option>
+            <option value="Easy">Easy</option>
+            <option value="Medium">Medium</option>
+            <option value="Advanced">Advanced</option>
+          </select>
+        </div>
+
+        <div class="col-lg-2">
+          <label for="sortBy" class="form-label small fw-semibold">Sort By</label>
+          <select
+            id="sortBy"
+            class="form-select"
+            [(ngModel)]="sortBy"
+            (ngModelChange)="applyFilters()"
+          >
+            <option value="popular">Popularity</option>
+            <option value="cost-asc">Lowest Cost</option>
+            <option value="title">Title (A–Z)</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <div class="d-flex justify-content-between align-items-center mb-3 small text-muted">
+      <span>Showing {{ displayedRepairs.length }} of {{ filteredRepairs.length }} repair guides</span>
+      @if (searchQuery || selectedCategory || selectedDifficulty) {
+        <button type="button" class="btn btn-link btn-sm p-0 text-decoration-none" (click)="resetFilters()">
+          Clear all filters
+        </button>
+      }
+    </div>
+
+    @if (displayedRepairs.length > 0) {
+      <div class="row g-4">
+        @for (repair of displayedRepairs; track repair.id) {
+          <div class="col-md-6 col-lg-4">
+            <app-repair-card [repair]="repair"></app-repair-card>
+          </div>
+        }
+      </div>
+
+      @if (visibleCount < filteredRepairs.length) {
+        <div class="text-center mt-4">
+          <button type="button" class="btn btn-rbr-outline px-4" (click)="loadMore()">
+            Load More Guides
+          </button>
+        </div>
+      }
+    } @else {
+      <div class="rbr-card p-5 text-center">
+        <i class="bi bi-search fs-1 text-muted mb-3 d-block"></i>
+        <h5>No matching repair guides found</h5>
+        <p class="text-muted small mb-3">
+          Try adjusting your search keywords or clearing category and difficulty filters.
+        </p>
+        <button type="button" class="btn btn-rbr-primary" (click)="resetFilters()">
+          Reset Filters
+        </button>
+      </div>
+    }
+  </div>
+</section>

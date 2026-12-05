@@ -1,0 +1,302 @@
+[
+  {
+    "id": 1,
+    "title": "Mobile Screen Broken or Unresponsive",
+    "slug": "mobile-screen-broken",
+    "category": "Mobile Phones",
+    "image": "/images/hero-repair.jpg",
+    "description": "Learn how to assess cracked smartphone glass, back up your data, and safely replace a display assembly or decide on professional repair.",
+    "difficulty": "Medium",
+    "estimatedTime": "1–2 hours",
+    "minCost": 1500,
+    "maxCost": 5500,
+    "popular": true,
+    "tools": [
+      "Precision screwdriver set (Pentalobe / Phillips #000)",
+      "Plastic opening picks and spudger",
+      "Suction cup",
+      "Isopropyl alcohol (90%+) & microfiber cloth",
+      "ESD-safe tweezers"
+    ],
+    "steps": [
+      "Power off the phone completely and remove the SIM card tray before starting.",
+      "Apply gentle, even heat around the display edges to soften the factory adhesive.",
+      "Use a suction cup and plastic pick to carefully separate the screen without straining flex cables.",
+      "Disconnect the battery connector first, then disconnect the display and digitizer flex cables.",
+      "Transfer any earpiece speaker or sensor brackets to the new screen assembly, test before sealing, and reassemble."
+    ],
+    "safetyNotes": [
+      "Never puncture, bend, or apply sharp metal tools near the lithium-ion battery.",
+      "Wear safety glasses if the glass is severely shattered to protect against glass splinters.",
+      "If the battery is swollen or the frame is bent, stop and seek a qualified technician."
+    ]
+  },
+  {
+    "id": 2,
+    "title": "Laptop Not Charging or Loose Power Port",
+    "slug": "laptop-not-charging",
+    "category": "Laptops",
+    "image": "/images/hero-repair.jpg",
+    "description": "Diagnose whether your laptop charging issue is caused by the adapter, debris in the port, battery health, or an internal DC jack.",
+    "difficulty": "Easy",
+    "estimatedTime": "30–60 mins",
+    "minCost": 400,
+    "maxCost": 3000,
+    "popular": true,
+    "tools": [
+      "Compressed air or soft anti-static brush",
+      "Wooden or plastic toothpick",
+      "Compatible spare charger (for testing)",
+      "Phillips #0 screwdriver (if inspecting battery)"
+    ],
+    "steps": [
+      "Inspect the power adapter cable, brick LED, and wall outlet for visible damage or loose connections.",
+      "Shut down the laptop, unplug the charger, and gently clean lint or dust from the charging port using a plastic pick and compressed air.",
+      "Perform a power drain: unplug AC power, hold the power button for 15–20 seconds, then reconnect.",
+      "Check battery health in your OS settings or BIOS to see if the battery has reached end-of-life.",
+      "If the port feels physically loose or sparks, have a technician replace the DC-in jack."
+    ],
+    "safetyNotes": [
+      "Always unplug the AC adapter from the wall before cleaning any port.",
+      "Never insert metal pins or needles into the charging port.",
+      "Do not open or attempt to repair the laptop power brick itself—high-voltage capacitors inside are hazardous."
+    ]
+  },
+  {
+    "id": 3,
+    "title": "Washing Machine Not Draining Water",
+    "slug": "washing-machine-not-working",
+    "category": "Washing Machines",
+    "image": "/images/hero-repair.jpg",
+    "description": "Clear clogged drain pump filters and kinked hoses to restore proper draining in front-load and top-load washing machines.",
+    "difficulty": "Easy",
+    "estimatedTime": "30–45 mins",
+    "minCost": 0,
+    "maxCost": 1800,
+    "popular": true,
+    "tools": [
+      "Shallow tray or bowl for residual water",
+      "Old towels",
+      "Small flathead screwdriver",
+      "Soft brush and warm water"
+    ],
+    "steps": [
+      "Unplug the washing machine from the mains power socket and turn off the water supply tap.",
+      "Locate the small access panel at the bottom front (for front-load units) and place a shallow tray and towel underneath.",
+      "Slowly drain residual water using the emergency drain tube, then unscrew and remove the lint/coin trap filter.",
+      "Remove trapped coins, hair, and lint, rinse the filter under warm water, and inspect the drain hose for kinks.",
+      "Reinstall the filter securely, restore power, and run a short rinse/spin cycle to check for leaks."
+    ],
+    "safetyNotes": [
+      "Disconnect the machine from the electrical outlet before touching any panels or hoses.",
+      "Water inside the drum may be hot if a hot wash cycle was interrupted.",
+      "If the drain pump motor hums or smells burnt, do not dismantle live electrical parts—call an appliance technician."
+    ]
+  },
+  {
+    "id": 4,
+    "title": "Wobbly Wooden Chair or Loose Furniture Joint",
+    "slug": "furniture-damage-wobbly-chair",
+    "category": "Furniture",
+    "image": "/images/hero-repair.jpg",
+    "description": "Strengthen loose wooden chair legs and table joints using proper wood glue, clamping, and dowel reinforcement.",
+    "difficulty": "Easy",
+    "estimatedTime": "45 mins (+ drying)",
+    "minCost": 150,
+    "maxCost": 600,
+    "popular": true,
+    "tools": [
+      "PVA wood glue",
+      "Bar clamps or ratchet strap",
+      "Sandpaper (120-grit)",
+      "Damp cloth and rubber mallet"
+    ],
+    "steps": [
+      "Carefully pull apart the loose joint without forcing glued sections that are still solid.",
+      "Scrape and sand away old dried glue from both the tenon and mortise so fresh wood glue can bond.",
+      "Dry-fit the joint to ensure it seats tightly; wrap thin wood veneer if the fit is slightly loose.",
+      "Apply wood glue evenly to both surfaces, press together firmly, and wipe off excess squeeze-out with a damp cloth.",
+      "Clamp the furniture squarely and allow 12–24 hours to cure before putting weight on it."
+    ],
+    "safetyNotes": [
+      "Work in a ventilated area when sanding old finishes or using adhesives.",
+      "Wear a dust mask when sanding painted or varnished wood."
+    ]
+  },
+  {
+    "id": 5,
+    "title": "Laptop Battery Draining Fast or Swollen",
+    "slug": "laptop-battery-replacement",
+    "category": "Laptops",
+    "image": "/images/hero-repair.jpg",
+    "description": "Safely replace a worn-out internal laptop battery to restore portability and prevent trackpad or chassis damage.",
+    "difficulty": "Medium",
+    "estimatedTime": "30–60 mins",
+    "minCost": 2200,
+    "maxCost": 5000,
+    "popular": true,
+    "tools": [
+      "Phillips #00 / Torx T5 screwdriver",
+      "Plastic pry tool",
+      "Anti-static wrist strap",
+      "Manufacturer-compatible replacement battery"
+    ],
+    "steps": [
+      "Shut down the laptop completely, unplug all cables, and place it on a clean, static-free surface.",
+      "Remove the bottom cover screws (keep track of screw lengths) and gently unclip the bottom panel.",
+      "Disconnect the battery cable from the motherboard before touching any other component.",
+      "Unscrew the old battery and lift it out without bending or prying against the cells.",
+      "Install the new battery, secure screws, reconnect the cable, close the cover, and calibrate by charging to 100%."
+    ],
+    "safetyNotes": [
+      "Never puncture, bend, or heat a swollen lithium-ion battery—dispose of it at an authorized e-waste/battery center.",
+      "If the battery is glued down strongly and swollen, let a professional repair shop remove it safely."
+    ]
+  },
+  {
+    "id": 6,
+    "title": "Refrigerator Not Cooling Properly",
+    "slug": "refrigerator-not-cooling",
+    "category": "Refrigerators",
+    "image": "/images/hero-repair.jpg",
+    "description": "Check door gaskets, clean dusty condenser coils, and verify airflow vents before calling for compressor service.",
+    "difficulty": "Easy",
+    "estimatedTime": "45 mins",
+    "minCost": 0,
+    "maxCost": 2500,
+    "popular": false,
+    "tools": [
+      "Vacuum cleaner with brush attachment",
+      "Coil cleaning brush",
+      "Warm soapy water & microfiber cloth",
+      "Sheet of paper (for gasket seal test)"
+    ],
+    "steps": [
+      "Check that the thermostat dial was not accidentally bumped and air vents inside aren't blocked by food containers.",
+      "Test the door gasket by closing the door on a sheet of paper—if it slides out easily, clean or replace the rubber seal.",
+      "Unplug the refrigerator from the wall outlet.",
+      "Gently vacuum and brush dust off the condenser coils (located at the back or underneath the front grille).",
+      "Plug the unit back in, leave space behind it for ventilation, and monitor cooling over 4–6 hours."
+    ],
+    "safetyNotes": [
+      "Always unplug the refrigerator before cleaning rear or bottom coils.",
+      "Never attempt to cut or repair refrigerant lines or sealed compressor systems—this requires certified HVAC/appliance technicians."
+    ]
+  },
+  {
+    "id": 7,
+    "title": "Ceiling Fan Running Slowly or Making Noise",
+    "slug": "ceiling-fan-slow",
+    "category": "Fans",
+    "image": "/images/hero-repair.jpg",
+    "description": "Clean and balance fan blades, tighten canopy screws, and understand when an electrician is needed for capacitor replacement.",
+    "difficulty": "Advanced",
+    "estimatedTime": "45–90 mins",
+    "minCost": 200,
+    "maxCost": 900,
+    "popular": false,
+    "tools": [
+      "Sturdy step ladder",
+      "Microfiber cloth",
+      "Screwdriver",
+      "Fan blade balancing kit (optional)"
+    ],
+    "steps": [
+      "Turn off the fan wall switch AND switch off the room's circuit breaker before climbing.",
+      "Clean heavy dust buildup from the top and edges of each blade, as uneven dust causes wobbling.",
+      "Check and tighten all blade bracket screws and canopy mounting screws.",
+      "If the fan hums and spins very slowly even on high speed, the start/run capacitor is likely worn out.",
+      "Hire a licensed electrician to replace the mains-voltage capacitor safely."
+    ],
+    "safetyNotes": [
+      "Ceiling fans operate on 220V–240V mains power. Unqualified users must NEVER open live wiring or touch capacitors without isolating the breaker and discharging safely.",
+      "Use a stable ladder and have someone spot you."
+    ]
+  },
+  {
+    "id": 8,
+    "title": "Mixer Grinder Blades Stuck or Kettle Scaled",
+    "slug": "kitchen-appliance-maintenance",
+    "category": "Kitchen Appliances",
+    "image": "/images/hero-repair.jpg",
+    "description": "Restore mixer grinder jar couplers and descale electric kettles using safe household methods.",
+    "difficulty": "Easy",
+    "estimatedTime": "20–30 mins",
+    "minCost": 100,
+    "maxCost": 500,
+    "popular": false,
+    "tools": [
+      "White vinegar or citric acid (for kettle)",
+      "Soft cloth & dish brush",
+      "Replacement rubber coupler (if worn)"
+    ],
+    "steps": [
+      "Unplug the appliance completely before inspecting blades or heating elements.",
+      "For an electric kettle with limescale, boil a 1:1 mix of water and white vinegar, let sit 15 minutes, then rinse thoroughly.",
+      "For a mixer jar with a worn plastic coupler, unscrew the old coupler (note left-hand/right-hand thread direction) and fit a new one.",
+      "Check that the jar rubber gasket sits flat and isn't cracked.",
+      "Test with clean water before regular use."
+    ],
+    "safetyNotes": [
+      "Never immerse the electric base of a kettle or mixer motor unit in water.",
+      "If the power cord is frayed or the motor sparks, have an authorized service center repair it."
+    ]
+  },
+  {
+    "id": 9,
+    "title": "Television No Picture or HDMI Port Issue",
+    "slug": "television-hdmi-troubleshooting",
+    "category": "Televisions",
+    "image": "/images/hero-repair.jpg",
+    "description": "Troubleshoot TV black screen symptoms, HDMI cables, and firmware resets, and know when professional panel service is required.",
+    "difficulty": "Advanced",
+    "estimatedTime": "30 mins (diagnostics)",
+    "minCost": 1200,
+    "maxCost": 6500,
+    "popular": false,
+    "tools": [
+      "Known-good HDMI cable",
+      "Flashlight (for backlight test)",
+      "TV remote"
+    ],
+    "steps": [
+      "Verify the wall outlet has power and test with a different HDMI cable and input port.",
+      "Perform a power cycle: unplug the TV for 60 seconds, hold the physical power button for 15 seconds, then plug back in.",
+      "Shine a flashlight closely at the screen in a dark room—if you see a faint image, the LED backlight strips or inverter may have failed.",
+      "Do NOT open the TV back panel yourself; contact a qualified TV repair technician for backlight or power board replacement."
+    ],
+    "safetyNotes": [
+      "WARNING: Televisions contain high-voltage power supply boards and large capacitors that retain dangerous electrical charges even when unplugged.",
+      "Never attempt internal TV board repairs without professional electronics training."
+    ]
+  },
+  {
+    "id": 10,
+    "title": "Bluetooth Speaker or Headphones Not Pairing",
+    "slug": "electronics-bluetooth-fix",
+    "category": "Electronics",
+    "image": "/images/hero-repair.jpg",
+    "description": "Resolve Bluetooth connectivity drops, charging port lint, and factory resets on portable audio gear.",
+    "difficulty": "Easy",
+    "estimatedTime": "15–20 mins",
+    "minCost": 0,
+    "maxCost": 800,
+    "popular": false,
+    "tools": [
+      "Wooden toothpick / soft brush",
+      "Known-good USB cable",
+      "User manual (for reset combo)"
+    ],
+    "steps": [
+      "Forget/remove the device from your phone or laptop Bluetooth list.",
+      "Clean any dust from the USB charging port gently with a wooden pick.",
+      "Charge the device for at least 30 minutes with a standard 5V charger.",
+      "Perform a hardware factory reset (usually holding Power + Volume Up for 10 seconds).",
+      "Re-pair the device in an area free from heavy Wi-Fi/Bluetooth interference."
+    ],
+    "safetyNotes": [
+      "Do not use fast-charging high-wattage adapters if the device specifies 5V/1A input.",
+      "Keep small batteries away from heat sources."
+    ]
+  }
+]
