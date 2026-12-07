@@ -74,7 +74,7 @@
       <div class="col-sm-6 col-lg-3">
         <a routerLink="/repairs" [queryParams]="{ category: 'Mobile Phones' }" class="cat-card">
           <div class="cat-img-wrap">
-            <img src="/images/cat1.jpg" alt="Mobile & Tablets" class="cat-img" />
+            <img src="/images/cat1.jpg" alt="Mobile & Tablets" width="103" height="103" class="cat-img" loading="lazy" decoding="async" />
           </div>
           <div class="cat-body">
             <h3 class="cat-title">Mobile &amp; Tablets</h3>
@@ -85,7 +85,7 @@
       <div class="col-sm-6 col-lg-3">
         <a routerLink="/repairs" [queryParams]="{ category: 'Laptops' }" class="cat-card">
           <div class="cat-img-wrap">
-            <img src="/images/cat2.jpg" alt="Laptops & PCs" class="cat-img" />
+            <img src="/images/cat2.jpg" alt="Laptops & PCs" width="103" height="103" class="cat-img" loading="lazy" decoding="async" />
           </div>
           <div class="cat-body">
             <h3 class="cat-title">Laptops &amp; PCs</h3>
@@ -96,7 +96,7 @@
       <div class="col-sm-6 col-lg-3">
         <a routerLink="/repairs" [queryParams]="{ category: 'Home Appliances' }" class="cat-card">
           <div class="cat-img-wrap">
-            <img src="/images/cat3.jpg" alt="Home Appliances" class="cat-img" />
+            <img src="/images/cat3.jpg" alt="Home Appliances" width="80" height="103" class="cat-img" loading="lazy" decoding="async" />
           </div>
           <div class="cat-body">
             <h3 class="cat-title">Home Appliances</h3>
@@ -107,7 +107,7 @@
       <div class="col-sm-6 col-lg-3">
         <a routerLink="/repairs" [queryParams]="{ category: 'Furniture' }" class="cat-card">
           <div class="cat-img-wrap">
-            <img src="/images/cat4.jpg" alt="Furniture & Home" class="cat-img" />
+            <img src="/images/cat4.jpg" alt="Furniture & Home" width="103" height="103" class="cat-img" loading="lazy" decoding="async" />
           </div>
           <div class="cat-body">
             <h3 class="cat-title">Furniture &amp; Home</h3>
@@ -136,8 +136,8 @@
           <span style="color: var(--rbr-primary);">For A Greener Planet</span>
         </h2>
       </div>
-      <a routerLink="/repairs" class="guide-header-link">
-        <span>READ MORE</span>
+      <a routerLink="/repairs" class="guide-header-link" aria-label="Browse all popular repair guides">
+        <span>READ MORE<span class="visually-hidden"> popular repair guides</span></span>
         <span class="guide-circle-arrow"><i class="bi bi-arrow-right"></i></span>
       </a>
     </div>
@@ -161,15 +161,16 @@
             <a
               [routerLink]="['/repairs', repair.id]"
               class="guide-read-more"
+              [attr.aria-label]="'Read more about ' + repair.title"
               (click)="$event.stopPropagation()"
             >
-              <span>Read More</span>
+              <span>Read More<span class="visually-hidden"> about {{ repair.title }}</span></span>
               <span class="guide-circle-arrow"><i class="bi bi-arrow-right"></i></span>
             </a>
           </div>
 
           <div class="guide-panel-media">
-            <img [src]="repair.image" [alt]="repair.title" loading="lazy" />
+            <img [src]="repair.image" [alt]="repair.title" width="320" height="220" loading="lazy" decoding="async" />
           </div>
         </div>
       }
@@ -198,7 +199,7 @@
       <div class="why-fan-card card-1">
         <div class="why-card-inner bg-tone-1">
           <i class="bi bi-piggy-bank why-card-icon"></i>
-          <h5>Save Money</h5>
+          <h3>Save Money</h3>
           <p>Fixing a worn battery or part costs a fraction of buying new.</p>
         </div>
       </div>
@@ -206,17 +207,17 @@
       <div class="why-fan-card card-2">
         <div class="why-card-inner bg-tone-2">
           <i class="bi bi-trash3 why-card-icon"></i>
-          <h5>Reduce Waste</h5>
+          <h3>Reduce Waste</h3>
           <p>Keep electronics and appliances out of landfills longer.</p>
         </div>
       </div>
 
       <div class="why-fan-card card-3">
         <div class="why-card-inner why-card-photo">
-          <img src="/images/hero-repair.jpg" alt="Repair workbench" loading="lazy" />
+          <img src="/images/hero-repair.jpg" alt="Repair workbench" width="195" height="245" loading="lazy" decoding="async" />
           <div class="why-photo-caption">
             <span class="badge rounded-pill bg-light text-dark mb-1">Second Life</span>
-            <h5 class="text-white mb-0">Repair Today</h5>
+            <h3 class="text-white mb-0">Repair Today</h3>
           </div>
         </div>
       </div>
@@ -224,7 +225,7 @@
       <div class="why-fan-card card-4">
         <div class="why-card-inner bg-tone-3">
           <i class="bi bi-hourglass-split why-card-icon"></i>
-          <h5>Extend Life</h5>
+          <h3>Extend Life</h3>
           <p>Routine maintenance adds years of reliable everyday use.</p>
         </div>
       </div>
@@ -232,7 +233,7 @@
       <div class="why-fan-card card-5">
         <div class="why-card-inner bg-tone-4">
           <i class="bi bi-shop why-card-icon"></i>
-          <h5>Local Shops</h5>
+          <h3>Local Shops</h3>
           <p>Support skilled repair technicians in your community.</p>
         </div>
       </div>
@@ -260,21 +261,21 @@
       <div class="col-md-4">
         <div class="rbr-card p-4 h-100">
           <div class="step-num mb-2">01</div>
-          <h5 class="h6 fw-bold">Find Your Problem</h5>
+          <h3 class="h6 fw-bold">Find Your Problem</h3>
           <p class="small text-muted mb-0">Search by product or symptom to identify what might be wrong.</p>
         </div>
       </div>
       <div class="col-md-4">
         <div class="rbr-card p-4 h-100">
           <div class="step-num mb-2">02</div>
-          <h5 class="h6 fw-bold">Explore Repair Solutions</h5>
+          <h3 class="h6 fw-bold">Explore Repair Solutions</h3>
           <p class="small text-muted mb-0">Review tools, safety warnings, difficulty levels, and cost estimates.</p>
         </div>
       </div>
       <div class="col-md-4">
         <div class="rbr-card p-4 h-100">
           <div class="step-num mb-2">03</div>
-          <h5 class="h6 fw-bold">Repair or Find Professional Help</h5>
+          <h3 class="h6 fw-bold">Repair or Find Professional Help</h3>
           <p class="small text-muted mb-0">Follow safe DIY steps or connect with a local repair specialist.</p>
         </div>
       </div>
@@ -347,28 +348,28 @@
           <div class="col-sm-6">
             <div class="rbr-card p-3 h-100">
               <i class="bi bi-motherboard fs-4 mb-2 d-block" style="color: var(--rbr-primary);"></i>
-              <h6 class="fw-bold mb-1">Electronic Waste</h6>
+              <h3 class="h6 fw-bold mb-1">Electronic Waste</h3>
               <p class="small text-muted mb-0">Wipe personal data and use authorized e-waste collection centers.</p>
             </div>
           </div>
           <div class="col-sm-6">
             <div class="rbr-card p-3 h-100">
               <i class="bi bi-battery-charging fs-4 mb-2 d-block" style="color: var(--rbr-primary);"></i>
-              <h6 class="fw-bold mb-1">Battery Disposal</h6>
+              <h3 class="h6 fw-bold mb-1">Battery Disposal</h3>
               <p class="small text-muted mb-0">Tape terminals and drop off lithium or lead batteries safely.</p>
             </div>
           </div>
           <div class="col-sm-6">
             <div class="rbr-card p-3 h-100">
               <i class="bi bi-recycle fs-4 mb-2 d-block" style="color: var(--rbr-primary);"></i>
-              <h6 class="fw-bold mb-1">Plastic Recycling</h6>
+              <h3 class="h6 fw-bold mb-1">Plastic Recycling</h3>
               <p class="small text-muted mb-0">Sort clean rigid plastics by resin code for local recycling.</p>
             </div>
           </div>
           <div class="col-sm-6">
             <div class="rbr-card p-3 h-100">
               <i class="bi bi-box-seam fs-4 mb-2 d-block" style="color: var(--rbr-primary);"></i>
-              <h6 class="fw-bold mb-1">Responsible Disposal</h6>
+              <h3 class="h6 fw-bold mb-1">Responsible Disposal</h3>
               <p class="small text-muted mb-0">Donate working spare parts or appliances to community reuse programs.</p>
             </div>
           </div>

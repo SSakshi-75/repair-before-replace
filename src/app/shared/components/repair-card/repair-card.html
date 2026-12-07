@@ -2,7 +2,10 @@
   <img
     [src]="repair.image"
     [alt]="repair.title"
+    width="360"
+    height="170"
     loading="lazy"
+    decoding="async"
     class="w-100"
     style="height: 170px; object-fit: cover;"
   />
@@ -21,7 +24,7 @@
       </span>
     </div>
 
-    <h5 class="h6 fw-bold mb-2">{{ repair.title }}</h5>
+    <h3 class="h6 fw-bold mb-2">{{ repair.title }}</h3>
     <p class="small text-muted flex-grow-1 mb-3">{{ repair.description }}</p>
 
     <div class="d-flex justify-content-between align-items-center small text-muted border-top pt-2 mb-3">

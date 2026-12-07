@@ -2,7 +2,10 @@
   <img
     [src]="shop.image"
     [alt]="shop.name"
+    width="360"
+    height="160"
     loading="lazy"
+    decoding="async"
     class="w-100"
     style="height: 160px; object-fit: cover;"
   />
@@ -15,7 +18,7 @@
         <span class="badge rounded-pill text-bg-secondary small">Sample Listing</span>
       }
     </div>
-    <h5 class="h6 fw-bold mb-1">{{ shop.name }}</h5>
+    <h3 class="h6 fw-bold mb-1">{{ shop.name }}</h3>
     <p class="small text-muted mb-2"><i class="bi bi-pin-map me-1"></i>{{ shop.address }}</p>
     <p class="small text-muted flex-grow-1 mb-3">{{ shop.description }}</p>
 
@@ -29,8 +32,12 @@
       <i class="bi bi-telephone me-1"></i>{{ shop.phone }}
     </div>
 
-    <a [routerLink]="['/repair-shops', shop.id]" class="btn btn-rbr-outline btn-sm w-100">
-      View Details <i class="bi bi-arrow-right ms-1"></i>
+    <a
+      [routerLink]="['/repair-shops', shop.id]"
+      [attr.aria-label]="'View details for ' + shop.name"
+      class="btn btn-rbr-outline btn-sm w-100"
+    >
+      View Details<span class="visually-hidden"> for {{ shop.name }}</span> <i class="bi bi-arrow-right ms-1"></i>
     </a>
   </div>
 </div>
