@@ -1,0 +1,124 @@
+<div class="auth-page">
+  <div class="auth-wrapper">
+    <aside class="auth-banner">
+      <div class="banner-top">
+        <a routerLink="/" class="back-home-link">
+          <i class="bi bi-arrow-left"></i>
+          <span>Back to Website</span>
+        </a>
+
+        <div class="brand">
+          <div class="brand-icon">
+            <img src="/logo.png" alt="Repair Before Replace" />
+          </div>
+          <div>
+            <h2>Repair Before Replace</h2>
+            <span>Repair Today. Waste Less Tomorrow.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="banner-copy">
+        <span class="secure-pill">
+          <i class="bi bi-shield-check"></i> Protected Admin Workspace
+        </span>
+        <h1>Welcome back, Admin</h1>
+        <p>
+          Manage repair guides, update local repair shop listings, and review user inquiries from one clean dashboard.
+        </p>
+      </div>
+
+      <ul class="banner-points">
+        <li><i class="bi bi-check-circle-fill"></i> Full CRUD for Repair Guides &amp; Shops</li>
+        <li><i class="bi bi-check-circle-fill"></i> HTTP-Only Cookie &amp; Token Security</li>
+        <li><i class="bi bi-check-circle-fill"></i> Live MongoDB Analytics &amp; Messages</li>
+      </ul>
+    </aside>
+
+    <section class="auth-form-panel">
+      <div class="form-header">
+        <div class="header-badge d-inline-flex align-items-center gap-1 mb-2">
+          <i class="bi bi-shield-lock"></i> Admin Sign In
+        </div>
+        <h2>Sign in to Dashboard</h2>
+        <p>Enter your admin email and password to continue</p>
+      </div>
+
+      @if (alertMessage()) {
+        <div
+          class="alert show"
+          [class.error]="alertType() === 'error'"
+          [class.success]="alertType() === 'success'"
+          role="alert"
+        >
+          <i
+            class="bi me-2"
+            [class.bi-exclamation-triangle-fill]="alertType() === 'error'"
+            [class.bi-check-circle-fill]="alertType() === 'success'"
+          ></i>
+          <span>{{ alertMessage() }}</span>
+        </div>
+      }
+
+      <form [formGroup]="loginForm" (ngSubmit)="onLogin()" novalidate>
+        <div class="form-group">
+          <label for="emailInput">Email Address <span class="req">*</span></label>
+          <div class="input-wrap">
+            <i class="bi bi-envelope input-icon"></i>
+            <input
+              type="email"
+              id="emailInput"
+              formControlName="email"
+              placeholder="admin@repairbeforereplace.demo"
+              autocomplete="email"
+            />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="passwordInput">Password <span class="req">*</span></label>
+          <div class="input-wrap">
+            <i class="bi bi-lock input-icon"></i>
+            <input
+              [type]="showPassword() ? 'text' : 'password'"
+              id="passwordInput"
+              formControlName="password"
+              placeholder="Enter your password"
+              autocomplete="current-password"
+            />
+            <button
+              type="button"
+              class="toggle-pass"
+              (click)="togglePassword()"
+              [attr.aria-label]="showPassword() ? 'Hide password' : 'Show password'"
+            >
+              <i class="bi" [class.bi-eye]="!showPassword()" [class.bi-eye-slash]="showPassword()"></i>
+            </button>
+          </div>
+        </div>
+
+        <div class="form-meta">
+          <label class="remember-label">
+            <input type="checkbox" formControlName="rememberMe" />
+            <span>Remember email</span>
+          </label>
+          <a href="#" class="link" (click)="onForgotPassword($event)">Forgot password?</a>
+        </div>
+
+        <button type="submit" class="btn-submit" [disabled]="isSubmitting()">
+          @if (isSubmitting()) {
+            <span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
+            Signing In...
+          } @else {
+            <span>Sign In</span>
+            <i class="bi bi-arrow-right ms-2"></i>
+          }
+        </button>
+      </form>
+
+      <div class="auth-footer">
+        Need admin access? <a href="#" class="link" (click)="onSignupClick($event)">Request / Register</a>
+      </div>
+    </section>
+  </div>
+</div>

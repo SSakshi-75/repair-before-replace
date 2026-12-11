@@ -1,0 +1,39 @@
+.admin-card {
+  background: #ffffff;
+  border: 1px solid #E8E9E4;
+  border-radius: 14px;
+  padding: 1.25rem;
+}
+
+.msg-item,
+.est-item {
+  border: 1px solid #E8E9E4;
+  border-radius: 10px;
+  padding: 0.85rem 1rem;
+  background-color: #FAFAF8;
+}
+
+.badge-cost {
+  background-color: #E7EFEA;
+  color: #244B3B;
+  font-weight: 600;
+}
+
+.empty-box {
+  text-align: center;
+  padding: 2.5rem 1rem;
+  color: #5A655F;
+  font-size: 0.85rem;
+  border: 1px dashed #D7DDD9;
+  border-radius: 10px;
+}
+
+@media (max-width: 576px) {
+  .admin-card {
+    padding: 0.9rem;
+  }
+
+  .msg-item > div:first-child {
+    flex-direction: column;
+  }
+}

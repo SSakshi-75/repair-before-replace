@@ -1,0 +1,20 @@
+.rbr-top-loader {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  z-index: 2000;
+  background: linear-gradient(90deg, #244B3B 0%, #B8C9AD 50%, #244B3B 100%);
+  background-size: 200% 100%;
+  animation: rbrLoaderSlide 1s linear infinite;
+}
+
+@keyframes rbrLoaderSlide {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}

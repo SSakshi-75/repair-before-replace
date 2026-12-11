@@ -1,0 +1,73 @@
+.admin-card {
+  background: #ffffff;
+  border: 1px solid #E8E9E4;
+  border-radius: 14px;
+  padding: 1.25rem;
+}
+
+.btn-admin-primary {
+  background-color: #244B3B;
+  color: #ffffff;
+  border: 1px solid #244B3B;
+  font-weight: 600;
+}
+
+.btn-admin-primary:hover {
+  background-color: #1A382B;
+  color: #ffffff;
+}
+
+.admin-table th {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #5A655F;
+  background-color: #F8FAF9;
+  white-space: nowrap;
+}
+
+.badge-easy {
+  background-color: #E6F4EA;
+  color: #1E6B3A;
+}
+
+.badge-medium {
+  background-color: #FEF3C7;
+  color: #92400E;
+}
+
+.badge-advanced {
+  background-color: #FEE2E2;
+  color: #991B1B;
+}
+
+.admin-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 28, 22, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  z-index: 1050;
+}
+
+.admin-modal {
+  background: #ffffff;
+  border-radius: 14px;
+  width: 100%;
+  max-width: 540px;
+  padding: 1.5rem;
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.2);
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+@media (max-width: 576px) {
+  .admin-card {
+    padding: 0.9rem;
+  }
+
+  .admin-modal {
+    padding: 1.1rem;
+  }
+}

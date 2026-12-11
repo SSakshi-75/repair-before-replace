@@ -1,9 +1,17 @@
+@if (isNavigating()) {
+  <div class="rbr-top-loader" role="progressbar" aria-label="Loading page"></div>
+}
+
 <div class="d-flex flex-column min-vh-100">
+  @if (!hideLayout()) {
   <app-navbar></app-navbar>
+  }
 
   <main class="flex-grow-1">
     <router-outlet></router-outlet>
   </main>
 
+  @if (!hideLayout()) {
   <app-footer></app-footer>
+  }
 </div>

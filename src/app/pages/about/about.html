@@ -1,7 +1,10 @@
-<section class="rbr-page-header">
+<section class="rbr-page-header about-hero">
   <div class="container rbr-container">
-    <h1 class="h2 mb-2">About Repair Before Replace</h1>
-    <p class="mb-0 opacity-75">
+    <span class="badge rounded-pill about-pill mb-2">
+      <i class="bi bi-leaf me-1"></i> Our Story &amp; Purpose
+    </span>
+    <h1 class="display-6 fw-bold mb-2">About Repair Before Replace</h1>
+    <p class="mb-0 opacity-75 about-hero-sub">
       We believe that repairing products is an important step towards responsible consumption and a more sustainable future.
     </p>
   </div>
@@ -11,55 +14,105 @@
   <div class="container rbr-container">
     <app-breadcrumb [items]="[{ label: 'About Us' }]"></app-breadcrumb>
 
-    <div class="row g-4 mb-5">
-      <div class="col-lg-6">
-        <div class="rbr-card p-4 h-100">
-          <h2 class="h4 mb-3">About the Platform</h2>
-          <p class="text-muted">
-            Repair Before Replace is a sustainability-focused public website designed to help everyday users understand common product problems, explore safe repair guides, estimate repair costs, and discover local repair services.
+    <!-- Intro + Visual Showcase -->
+    <div class="rbr-card overflow-hidden mb-5">
+      <div class="row g-0 align-items-center">
+        <div class="col-lg-6 p-4 p-lg-5">
+          <span class="about-eyebrow">About the Platform</span>
+          <h2 class="h3 fw-bold mb-3">Giving Everyday Products a Second Life</h2>
+          <p class="text-muted mb-3">
+            Repair Before Replace is a sustainability-focused platform designed to help everyday users understand common product problems, explore safe repair guides, estimate repair costs, and discover local repair services.
           </p>
+          <p class="text-muted mb-4">
+            Instead of discarding damaged electronics, appliances, or furniture immediately, we empower users with clear, practical information to make repair-first decisions.
+          </p>
+          <div class="d-flex flex-wrap gap-2">
+            <a routerLink="/repairs" class="btn btn-rbr-primary">
+              Explore Guides <i class="bi bi-arrow-right ms-1"></i>
+            </a>
+            <a routerLink="/cost-estimator" class="btn btn-rbr-outline">
+              Try Cost Estimator
+            </a>
+          </div>
+        </div>
+        <div class="col-lg-6">
+          <div class="about-photo-wrap">
+            <img
+              src="/images/hero-repair.jpg"
+              alt="Organized electronics and household repair workbench"
+              width="640"
+              height="380"
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mission & Vision -->
+    <div class="row g-4 mb-5">
+      <div class="col-md-6">
+        <div class="rbr-card p-4 h-100 mission-card">
+          <div class="about-icon-circle mb-3">
+            <i class="bi bi-bullseye fs-4"></i>
+          </div>
+          <h2 class="h4 fw-bold mb-2">Our Mission</h2>
           <p class="text-muted mb-0">
-            Instead of discarding damaged electronics, appliances, or furniture immediately, we empower users with practical information to make informed repair-first decisions.
+            Encourage repairing instead of replacing by making reliable repair knowledge, electrical safety awareness, and indicative cost estimates accessible to everyone.
           </p>
         </div>
       </div>
 
-      <div class="col-lg-6">
-        <div class="rbr-card p-4 h-100">
-          <h2 class="h4 mb-3">Our Mission &amp; Vision</h2>
-          <p class="text-muted">
-            <strong>Our Mission:</strong> Encourage repairing instead of replacing by making repair knowledge, safety awareness, and cost estimates accessible to everyone.
-          </p>
+      <div class="col-md-6">
+        <div class="rbr-card p-4 h-100 mission-card">
+          <div class="about-icon-circle mb-3">
+            <i class="bi bi-globe-americas fs-4"></i>
+          </div>
+          <h2 class="h4 fw-bold mb-2">Our Vision</h2>
           <p class="text-muted mb-0">
-            <strong>Our Vision:</strong> A digital platform where people easily find reliable repair options and give their everyday products a second life—reducing e-waste and supporting local repair communities.
+            A digital platform where people easily find trusted repair options and give their everyday products a second life—reducing e-waste and supporting local repair communities.
           </p>
         </div>
       </div>
     </div>
 
+    <!-- 3 Pillars -->
+    <div class="text-center mb-4">
+      <span class="about-eyebrow">What Drives Us</span>
+      <h2 class="h3 fw-bold mb-1">Our Core Principles</h2>
+      <p class="text-muted small mb-0">Practical, safe, and environmentally responsible guidance.</p>
+    </div>
+
     <div class="row g-4 mb-5">
       <div class="col-md-4">
-        <div class="rbr-card p-4 h-100">
-          <i class="bi bi-shield-check fs-3 mb-2 d-block" style="color: var(--rbr-primary);"></i>
-          <h3 class="h5">Why Repair Matters</h3>
+        <div class="rbr-card p-4 h-100 pillar-card">
+          <div class="about-icon-circle mb-3">
+            <i class="bi bi-shield-check fs-4"></i>
+          </div>
+          <h3 class="h5 fw-bold">Why Repair Matters</h3>
           <p class="small text-muted mb-0">
             Manufacturing new devices consumes raw materials and energy. Extending product life by even a few years dramatically lowers environmental impact.
           </p>
         </div>
       </div>
       <div class="col-md-4">
-        <div class="rbr-card p-4 h-100">
-          <i class="bi bi-compass fs-3 mb-2 d-block" style="color: var(--rbr-primary);"></i>
-          <h3 class="h5">Our Approach</h3>
+        <div class="rbr-card p-4 h-100 pillar-card">
+          <div class="about-icon-circle mb-3">
+            <i class="bi bi-compass fs-4"></i>
+          </div>
+          <h3 class="h5 fw-bold">Our Approach</h3>
           <p class="small text-muted mb-0">
             Clear difficulty ratings, tool lists, and strict electrical safety reminders—so beginners know what is safe to fix and when to call a professional.
           </p>
         </div>
       </div>
       <div class="col-md-4">
-        <div class="rbr-card p-4 h-100">
-          <i class="bi bi-tree fs-3 mb-2 d-block" style="color: var(--rbr-primary);"></i>
-          <h3 class="h5">Sustainability Commitment</h3>
+        <div class="rbr-card p-4 h-100 pillar-card">
+          <div class="about-icon-circle mb-3">
+            <i class="bi bi-tree fs-4"></i>
+          </div>
+          <h3 class="h5 fw-bold">Sustainability Commitment</h3>
           <p class="small text-muted mb-0">
             When a product truly reaches end-of-life, our Recycling Guide helps users dispose of batteries and e-waste responsibly.
           </p>
@@ -67,12 +120,35 @@
       </div>
     </div>
 
-    <div class="p-4 p-md-5 rounded-4 text-center text-white" style="background-color: var(--rbr-primary);">
+    <!-- Impact Highlights Strip -->
+    <div class="impact-strip mb-5">
+      <div class="row g-3 text-center">
+        <div class="col-6 col-md-3">
+          <div class="impact-num">10+</div>
+          <div class="impact-label">Product Categories</div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="impact-num">DIY + Pro</div>
+          <div class="impact-label">Safety-First Guides</div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="impact-num">Up to 70%</div>
+          <div class="impact-label">Cost Savings vs New</div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="impact-num">Zero</div>
+          <div class="impact-label">Unnecessary Waste Goal</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CTA Banner -->
+    <div class="p-4 p-md-5 rounded-4 text-center text-white about-cta">
       <h2 class="h3 text-white mb-2">Repair Today. Waste Less Tomorrow.</h2>
       <p class="opacity-75 mb-4">Start exploring repair guides or estimate your repair cost now.</p>
       <div class="d-flex flex-wrap justify-content-center gap-2">
         <a routerLink="/repairs" class="btn btn-light fw-semibold" style="color: var(--rbr-primary);">
-          Explore Repairs
+          Explore Repairs <i class="bi bi-arrow-right ms-1"></i>
         </a>
         <a routerLink="/contact" class="btn btn-outline-light">Contact Us</a>
       </div>

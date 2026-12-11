@@ -1,0 +1,191 @@
+<div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-2 mb-4">
+  <div>
+    <h2 class="h4 fw-bold mb-1">Repair Guides Manager</h2>
+    <p class="text-muted small mb-0">
+      Create, filter, edit, or delete repair guides (connected to MongoDB via Express API).
+    </p>
+  </div>
+  <div class="d-flex gap-2">
+    <button type="button" class="btn btn-sm btn-outline-secondary" (click)="loadGuides()">
+      <i class="bi bi-arrow-clockwise me-1"></i> Refresh
+    </button>
+    <button type="button" class="btn btn-sm btn-admin-primary" (click)="openAddModal()">
+      <i class="bi bi-plus-lg me-1"></i> Add Guide
+    </button>
+  </div>
+</div>
+
+@if (statusMessage) {
+  <div class="alert alert-success small py-2 mb-3">{{ statusMessage }}</div>
+}
+@if (errorMessage) {
+  <div class="alert alert-warning small py-2 mb-3">{{ errorMessage }}</div>
+}
+
+<div class="admin-card mb-4">
+  <div class="row g-2 align-items-center mb-3">
+    <div class="col-md-5">
+      <input
+        type="text"
+        class="form-control form-control-sm"
+        [(ngModel)]="searchQuery"
+        (ngModelChange)="applyFilters()"
+        placeholder="Search title, category, or time..."
+      />
+    </div>
+    <div class="col-sm-6 col-md-3">
+      <select class="form-select form-select-sm" [(ngModel)]="categoryFilter" (ngModelChange)="applyFilters()">
+        <option value="All">All Categories</option>
+        @for (cat of categories; track cat.id) {
+          <option [value]="cat.name">{{ cat.name }}</option>
+        }
+      </select>
+    </div>
+    <div class="col-sm-6 col-md-2">
+      <select class="form-select form-select-sm" [(ngModel)]="difficultyFilter" (ngModelChange)="applyFilters()">
+        <option value="All">All Levels</option>
+        <option value="Easy">Easy</option>
+        <option value="Medium">Medium</option>
+        <option value="Advanced">Advanced</option>
+      </select>
+    </div>
+    <div class="col-md-2 text-md-end small text-muted">
+      {{ filteredGuides.length }} of {{ guides.length }}
+    </div>
+  </div>
+
+  @if (isLoading) {
+    <div class="text-center py-4 small text-muted">Loading repair guides...</div>
+  } @else {
+    <div class="table-responsive">
+      <table class="table align-middle mb-0 admin-table">
+        <thead>
+          <tr>
+            <th>Guide</th>
+            <th>Category</th>
+            <th>Difficulty</th>
+            <th>Est. Time</th>
+            <th>Cost Range</th>
+            <th class="text-end">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (guide of filteredGuides; track guide._id ?? guide.id) {
+            <tr>
+              <td>
+                <div class="fw-semibold small">{{ guide.title }}</div>
+                <div class="text-muted text-truncate" style="max-width: 300px; font-size: 0.76rem;">
+                  {{ guide.description }}
+                </div>
+              </td>
+              <td><span class="badge rounded-pill bg-light text-dark border">{{ guide.category }}</span></td>
+              <td>
+                <span
+                  class="badge rounded-pill"
+                  [class.badge-easy]="guide.difficulty === 'Easy'"
+                  [class.badge-medium]="guide.difficulty === 'Medium'"
+                  [class.badge-advanced]="guide.difficulty === 'Advanced'"
+                >
+                  {{ guide.difficulty }}
+                </span>
+              </td>
+              <td class="small">{{ guide.estimatedTime }}</td>
+              <td class="small fw-semibold">₹{{ guide.minCost }} – ₹{{ guide.maxCost }}</td>
+              <td class="text-end text-nowrap">
+                <button
+                  type="button"
+                  class="btn btn-sm btn-outline-secondary me-1"
+                  (click)="openEditModal(guide)"
+                >
+                  Edit
+                </button>
+                <button
+                  type="button"
+                  class="btn btn-sm btn-outline-danger"
+                  (click)="deleteGuide(guide)"
+                >
+                  Delete
+                </button>
+              </td>
+            </tr>
+          } @empty {
+            <tr>
+              <td colspan="6" class="text-center py-4 text-muted small">
+                No matching repair guides found.
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</div>
+
+<!-- Add / Edit Modal -->
+@if (isModalOpen) {
+  <div class="admin-modal-backdrop" (click)="closeModal()">
+    <div class="admin-modal" (click)="$event.stopPropagation()">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h3 class="h5 fw-bold mb-0">{{ editingId !== null ? 'Edit Repair Guide' : 'Add Repair Guide' }}</h3>
+        <button type="button" class="btn-close" aria-label="Close" (click)="closeModal()"></button>
+      </div>
+
+      @if (formError) {
+        <div class="alert alert-danger small py-2 mb-3">{{ formError }}</div>
+      }
+
+      <form (ngSubmit)="saveGuide()">
+        <div class="mb-3">
+          <label class="form-label small fw-semibold">Guide Title *</label>
+          <input type="text" class="form-control form-control-sm" [(ngModel)]="formModel.title" name="title" required />
+        </div>
+
+        <div class="row g-2 mb-3">
+          <div class="col-sm-6">
+            <label class="form-label small fw-semibold">Category</label>
+            <select class="form-select form-select-sm" [(ngModel)]="formModel.category" name="category">
+              @for (cat of categories; track cat.id) {
+                <option [value]="cat.name">{{ cat.name }}</option>
+              }
+            </select>
+          </div>
+          <div class="col-sm-6">
+            <label class="form-label small fw-semibold">Difficulty</label>
+            <select class="form-select form-select-sm" [(ngModel)]="formModel.difficulty" name="difficulty">
+              <option value="Easy">Easy</option>
+              <option value="Medium">Medium</option>
+              <option value="Advanced">Advanced</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="row g-2 mb-3">
+          <div class="col-sm-4">
+            <label class="form-label small fw-semibold">Est. Time *</label>
+            <input type="text" class="form-control form-control-sm" [(ngModel)]="formModel.estimatedTime" name="time" required />
+          </div>
+          <div class="col-sm-4">
+            <label class="form-label small fw-semibold">Min Cost (₹)</label>
+            <input type="number" min="0" class="form-control form-control-sm" [(ngModel)]="formModel.minCost" name="minCost" />
+          </div>
+          <div class="col-sm-4">
+            <label class="form-label small fw-semibold">Max Cost (₹)</label>
+            <input type="number" min="0" class="form-control form-control-sm" [(ngModel)]="formModel.maxCost" name="maxCost" />
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label small fw-semibold">Short Description *</label>
+          <textarea rows="3" class="form-control form-control-sm" [(ngModel)]="formModel.description" name="description" required></textarea>
+        </div>
+
+        <div class="d-flex justify-content-end gap-2">
+          <button type="button" class="btn btn-sm btn-outline-secondary" (click)="closeModal()">Cancel</button>
+          <button type="submit" class="btn btn-sm btn-admin-primary" [disabled]="isSaving">
+            {{ isSaving ? 'Saving...' : 'Save Guide' }}
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+}

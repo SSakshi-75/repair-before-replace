@@ -126,20 +126,6 @@
               <i class="bi bi-send me-1"></i> Submit Demo Message
             </button>
           </form>
-
-          @if (savedSubmissions.length > 0) {
-            <div class="mt-4 pt-3 border-top">
-              <h3 class="h6 fw-bold mb-2">Recent Demo Submissions (LocalStorage)</h3>
-              <ul class="list-unstyled small mb-0">
-                @for (sub of savedSubmissions; track $index) {
-                  <li class="py-2 border-bottom">
-                    <strong>{{ sub.subject }}</strong> — {{ sub.fullName }} ({{ sub.email }})
-                    <div class="text-muted">{{ sub.submittedAt }}</div>
-                  </li>
-                }
-              </ul>
-            </div>
-          }
         </div>
       </div>
     </div>

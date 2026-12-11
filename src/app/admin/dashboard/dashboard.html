@@ -1,0 +1,104 @@
+<div class="admin-shell">
+  <!-- Mobile Backdrop -->
+  @if (isSidebarOpen) {
+    <div class="sidebar-backdrop" (click)="closeSidebar()"></div>
+  }
+
+  <!-- Sidebar -->
+  <aside class="admin-sidebar" [class.open]="isSidebarOpen">
+    <div>
+      <div class="admin-brand">
+        <div class="brand-badge">R</div>
+        <div>
+          <h2>Repair Before Replace</h2>
+          <span>Admin Workspace</span>
+        </div>
+      </div>
+
+      <nav class="admin-nav" aria-label="Admin navigation">
+        <a
+          routerLink="/admin"
+          routerLinkActive="active"
+          [routerLinkActiveOptions]="{ exact: true }"
+          class="admin-nav-link"
+          (click)="closeSidebar()"
+        >
+          <i class="bi bi-grid-1x2"></i>
+          <span>Overview</span>
+        </a>
+
+        <a
+          routerLink="/admin/guides"
+          routerLinkActive="active"
+          class="admin-nav-link"
+          (click)="closeSidebar()"
+        >
+          <i class="bi bi-tools"></i>
+          <span>Repair Guides</span>
+        </a>
+
+        <a
+          routerLink="/admin/shops"
+          routerLinkActive="active"
+          class="admin-nav-link"
+          (click)="closeSidebar()"
+        >
+          <i class="bi bi-shop"></i>
+          <span>Repair Shops</span>
+        </a>
+
+        <a
+          routerLink="/admin/messages"
+          routerLinkActive="active"
+          class="admin-nav-link"
+          (click)="closeSidebar()"
+        >
+          <i class="bi bi-chat-left-text"></i>
+          <span>Messages &amp; Estimates</span>
+        </a>
+      </nav>
+    </div>
+
+    <div class="sidebar-bottom">
+      <a routerLink="/" class="sidebar-action-link" (click)="closeSidebar()">
+        <i class="bi bi-box-arrow-up-right"></i>
+        <span>View Public Site</span>
+      </a>
+      <a routerLink="/admin/login" class="sidebar-action-link logout" (click)="signOut($event)">
+        <i class="bi bi-box-arrow-left"></i>
+        <span>Sign Out</span>
+      </a>
+    </div>
+  </aside>
+
+  <!-- Main Content Area -->
+  <div class="admin-main">
+    <header class="admin-topbar">
+      <div class="d-flex align-items-center gap-3">
+        <button
+          type="button"
+          class="btn btn-sm btn-outline-secondary d-lg-none"
+          (click)="toggleSidebar()"
+          aria-label="Toggle admin menu"
+        >
+          <i class="bi bi-list fs-5"></i>
+        </button>
+        <div>
+          <h1 class="topbar-title mb-0">Admin Dashboard</h1>
+          <p class="topbar-sub mb-0">Repair Before Replace — Frontend Workspace</p>
+        </div>
+      </div>
+
+      <div class="d-flex align-items-center gap-2">
+        <span class="badge rounded-pill demo-badge">Frontend Demo</span>
+        <a routerLink="/" class="btn btn-sm btn-outline-success d-none d-sm-inline-flex align-items-center gap-1">
+          <i class="bi bi-globe"></i> Public Site
+        </a>
+      </div>
+    </header>
+
+    <main class="admin-content">
+      <router-outlet></router-outlet>
+    </main>
+  </div>
+</div>

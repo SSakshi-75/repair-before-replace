@@ -1,9 +1,10 @@
 import { Routes } from '@angular/router';
+import { adminAuthGuard } from './core/guards/admin-auth.guard';
 
 export const routes: Routes = [
   {
     path: '',
-    title: 'Repair Before Replace — Don\'t Replace It. Repair It.',
+    title: "Repair Before Replace — Don't Replace It. Repair It.",
     loadComponent: () => import('./pages/home/home').then((m) => m.HomeComponent)
   },
   {
@@ -61,6 +62,50 @@ export const routes: Routes = [
     path: 'terms-and-conditions',
     title: 'Terms & Conditions — Repair Before Replace',
     loadComponent: () => import('./pages/terms/terms').then((m) => m.TermsComponent)
+  },
+  {
+    path: 'admin/login',
+    title: 'Admin Login — Repair Before Replace',
+    data: { hideLayout: true },
+    loadComponent: () =>
+      import('./admin/login/login').then((m) => m.LoginComponent)
+  },
+  {
+    path: 'admin',
+    canActivate: [adminAuthGuard],
+    data: { hideLayout: true },
+    loadComponent: () =>
+      import('./admin/dashboard/dashboard').then((m) => m.DashboardComponent),
+    children: [
+      {
+        path: '',
+        title: 'Admin Dashboard — Repair Before Replace',
+        data: { hideLayout: true },
+        loadComponent: () =>
+          import('./admin/overview/overview').then((m) => m.OverviewComponent)
+      },
+      {
+        path: 'guides',
+        title: 'Manage Guides — Admin Dashboard',
+        data: { hideLayout: true },
+        loadComponent: () =>
+          import('./admin/guides/guides').then((m) => m.AdminGuidesComponent)
+      },
+      {
+        path: 'shops',
+        title: 'Manage Shops — Admin Dashboard',
+        data: { hideLayout: true },
+        loadComponent: () =>
+          import('./admin/shops/shops').then((m) => m.AdminShopsComponent)
+      },
+      {
+        path: 'messages',
+        title: 'Messages & Estimates — Admin Dashboard',
+        data: { hideLayout: true },
+        loadComponent: () =>
+          import('./admin/messages/messages').then((m) => m.AdminMessagesComponent)
+      }
+    ]
   },
   {
     path: '**',

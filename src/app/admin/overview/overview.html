@@ -1,0 +1,134 @@
+<div class="overview-header mb-4">
+  <h2 class="h4 fw-bold mb-1">Platform Overview</h2>
+  <p class="text-muted small mb-0">
+    Live summary of repair guides, categories, sample shops, and browser LocalStorage activity.
+  </p>
+</div>
+
+<!-- KPI Cards -->
+<div class="row g-3 mb-4">
+  <div class="col-sm-6 col-xl-3">
+    <div class="admin-stat-card">
+      <div class="stat-icon-box"><i class="bi bi-tools"></i></div>
+      <div>
+        <div class="stat-label">Repair Guides</div>
+        <div class="stat-value">{{ repairs.length }}</div>
+        <div class="stat-meta">{{ easyCount }} Easy · {{ mediumCount }} Med · {{ advancedCount }} Adv</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-sm-6 col-xl-3">
+    <div class="admin-stat-card">
+      <div class="stat-icon-box"><i class="bi bi-grid"></i></div>
+      <div>
+        <div class="stat-label">Product Categories</div>
+        <div class="stat-value">{{ categoryCount }}</div>
+        <div class="stat-meta">Avg min cost ₹{{ avgMinCost }}</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-sm-6 col-xl-3">
+    <div class="admin-stat-card">
+      <div class="stat-icon-box"><i class="bi bi-shop"></i></div>
+      <div>
+        <div class="stat-label">Repair Shops</div>
+        <div class="stat-value">{{ shops.length }}</div>
+        <div class="stat-meta">Across {{ cityCount }} cities (Demo)</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-sm-6 col-xl-3">
+    <div class="admin-stat-card">
+      <div class="stat-icon-box"><i class="bi bi-hdd"></i></div>
+      <div>
+        <div class="stat-label">LocalStorage Activity</div>
+        <div class="stat-value">{{ contactMessagesCount + costEstimatesCount + savedGuidesCount }}</div>
+        <div class="stat-meta">{{ contactMessagesCount }} Msgs · {{ costEstimatesCount }} Estimates</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="row g-4">
+  <!-- Guides by Category -->
+  <div class="col-lg-6">
+    <div class="admin-panel h-100">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h3 class="h6 fw-bold mb-0">Guides by Category</h3>
+        <a routerLink="/admin/guides" class="small fw-semibold text-decoration-none panel-link">
+          Manage Guides <i class="bi bi-arrow-right"></i>
+        </a>
+      </div>
+
+      @for (stat of categoryStats; track stat.name) {
+        <div class="cat-bar-row mb-3">
+          <div class="d-flex justify-content-between small mb-1">
+            <span class="fw-medium">{{ stat.name }}</span>
+            <span class="text-muted">{{ stat.count }} guide(s)</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" [style.width.%]="stat.percent"></div>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+
+  <!-- Quick Actions & Recent Guides -->
+  <div class="col-lg-6">
+    <div class="admin-panel mb-4">
+      <h3 class="h6 fw-bold mb-3">Quick Actions</h3>
+      <div class="row g-2">
+        <div class="col-sm-6">
+          <a routerLink="/admin/guides" class="quick-btn">
+            <i class="bi bi-plus-circle"></i>
+            <span>Manage Repair Guides</span>
+          </a>
+        </div>
+        <div class="col-sm-6">
+          <a routerLink="/admin/shops" class="quick-btn">
+            <i class="bi bi-shop"></i>
+            <span>Manage Repair Shops</span>
+          </a>
+        </div>
+        <div class="col-sm-6">
+          <a routerLink="/admin/messages" class="quick-btn">
+            <i class="bi bi-envelope"></i>
+            <span>View Contact Messages</span>
+          </a>
+        </div>
+        <div class="col-sm-6">
+          <a routerLink="/cost-estimator" class="quick-btn">
+            <i class="bi bi-calculator"></i>
+            <span>Open Cost Estimator</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="admin-panel">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h3 class="h6 fw-bold mb-0">Featured Repair Guides</h3>
+        <span class="badge rounded-pill bg-light text-dark border small">Top 4</span>
+      </div>
+      <div class="list-group list-group-flush">
+        @for (guide of repairs.slice(0, 4); track guide.id) {
+          <div class="list-group-item px-0 d-flex justify-content-between align-items-center gap-2">
+            <div class="text-truncate">
+              <div class="fw-semibold small text-truncate">{{ guide.title }}</div>
+              <div class="text-muted" style="font-size: 0.76rem;">
+                {{ guide.category }} · {{ guide.estimatedTime }}
+              </div>
+            </div>
+            <span class="badge rounded-pill bg-light text-dark border flex-shrink-0">
+              ₹{{ guide.minCost }}–₹{{ guide.maxCost }}
+            </span>
+          </div>
+        }
+      </div>
+    </div>
+  </div>
+</div>

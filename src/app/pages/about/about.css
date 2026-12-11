@@ -1,1 +1,87 @@
-/* Styles for AboutComponent */
+.about-hero-sub {
+  max-width: 680px;
+}
+
+.about-pill {
+  background-color: rgba(184, 201, 173, 0.22);
+  color: #e6f0ea;
+  border: 1px solid rgba(184, 201, 173, 0.45);
+  font-weight: 500;
+  padding: 0.4rem 0.85rem;
+}
+
+.about-eyebrow {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--rbr-primary);
+  margin-bottom: 0.4rem;
+}
+
+.about-photo-wrap {
+  height: 100%;
+  min-height: 280px;
+}
+
+.about-photo-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.about-icon-circle {
+  width: 50px;
+  height: 50px;
+  border-radius: 12px;
+  background-color: #E7EFEA;
+  color: var(--rbr-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mission-card,
+.pillar-card {
+  border-top: 3px solid var(--rbr-primary);
+}
+
+.impact-strip {
+  background-color: #ffffff;
+  border: 1px solid var(--rbr-border);
+  border-radius: 14px;
+  padding: 1.75rem 1.25rem;
+}
+
+.impact-num {
+  font-family: 'Poppins', sans-serif;
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: var(--rbr-primary);
+  line-height: 1.2;
+}
+
+.impact-label {
+  font-size: 0.82rem;
+  color: var(--rbr-muted);
+  margin-top: 0.25rem;
+}
+
+.about-cta {
+  background: linear-gradient(135deg, #244B3B 0%, #16382B 100%);
+}
+
+@media (max-width: 991.98px) {
+  .about-photo-wrap {
+    min-height: 220px;
+    max-height: 280px;
+  }
+}
+
+@media (max-width: 576px) {
+  .impact-num {
+    font-size: 1.35rem;
+  }
+}
